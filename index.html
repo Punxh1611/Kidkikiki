@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กินอะไรดีกิ๊กกิ๊กกิ๊ก — Quiz แนะนำร้านอร่อยอุดรธานี</title>
+
+  <!-- ฟอนต์ภาษาไทยกลมน่ารักจาก Google Fonts พร้อม fallback sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       ธีมสีพาสเทลสดใส & สไตล์สติกเกอร์น่ารัก (เน้น SVG Vector แทน Emoji)
+       ========================================================================== */
+    :root {
+      --pink: #FFB6C9;
+      --pink-deep: #FF85A6;
+      --peach: #FFC999;
+      --yellow: #FFF1B8;
+      --mint: #BDEFD8;
+      --blue: #BFE3FF;
+      --cream: #FFFDF6;
+      --cream-card: #FFFFFF;
+      --ink: #432C3E;
+      --ink-soft: #6F5569;
+      --border: #432C3E;
+      --shadow-sticker: 0 6px 0 #432C3E;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --font-display: 'Mali', 'Kanit', sans-serif;
+      --font-body: 'Kanit', 'Mali', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(255, 182, 201, 0.28) 3px, transparent 3.5px),
+        radial-gradient(circle at 60px 60px, rgba(189, 239, 216, 0.35) 3px, transparent 3.5px);
+      background-size: 80px 80px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .svg-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* ของตกแต่งลอยเบาๆ ด้านหลัง */
+    .floating-doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      opacity: 0.78;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .doodle.d1 { top: 5%; left: 4%; animation-delay: 0s; }
+    .doodle.d2 { top: 13%; right: 5%; animation-delay: 1.2s; }
+    .doodle.d3 { bottom: 16%; left: 3%; animation-delay: 2.1s; }
+    .doodle.d4 { bottom: 7%; right: 5%; animation-delay: 0.7s; }
+    .doodle.d5 { top: 47%; left: 2%; animation-delay: 1.7s; }
+    .doodle.d6 { top: 50%; right: 2%; animation-delay: 2.8s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    /* คอนเทนเนอร์หลักแบบ Mobile-First รองรับ Desktop */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .app-shell.wide-mode {
+      max-width: 980px;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .sticker-card {
+      background: var(--cream-card);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sticker);
+      padding: 22px 18px;
+    }
+
+    /* ปุ่มพื้นฐาน (สูง >= 48px กดง่ายบนมือถือ) */
+    .btn {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      background: var(--yellow);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 6px 0 var(--border);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .btn:focus-visible,
+    .district-card:focus-visible,
+    .choice-card:focus-visible {
+      outline: 4px solid #7C4DFF;
+      outline-offset: 2px;
+    }
+
+    .btn-pink { background: var(--pink); }
+    .btn-mint { background: var(--mint); }
+    .btn-blue { background: var(--blue); }
+    .btn-peach { background: var(--peach); }
+    .btn-white { background: #FFFFFF; }
+
+    /* ==========================================================================
+       หน้า 1: Landing / เลือกอำเภอ
+       ========================================================================== */
+    .hero-box {
+      text-align: center;
+      background: linear-gradient(155deg, #FFF7FA 0%, #FFFDF2 55%, #F0FBF6 100%);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mascot-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+      margin-bottom: 10px;
+      animation: bounceCute 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bounceCute {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5.8vw, 2.25rem);
+      line-height: 1.2;
+      margin: 4px 0 8px;
+      color: var(--ink);
+      text-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .brand-sub {
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      margin: 0 auto 12px;
+      max-width: 420px;
+      line-height: 1.55;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--blue);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      text-align: center;
+      margin: 14px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .district-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .district-card {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-sticker);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 92px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+
+    .district-card[data-color="pink"] { background: linear-gradient(135deg, #FFD8E3, var(--pink)); }
+    .district-card[data-color="mint"] { background: linear-gradient(135deg, #DCFAEC, var(--mint)); }
+    .district-card[data-color="blue"] { background: linear-gradient(135deg, #DDF0FF, var(--blue)); }
+
+    .district-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 9px 0 var(--border);
+    }
+
+    .district-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .district-icon {
+      flex-shrink: 0;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .district-info h3 {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .district-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .district-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+    }
+
+    .district-arrow {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       หน้า 2: Quiz 5 ข้อ
+       ========================================================================== */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      min-height: 48px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+    }
+
+    .quiz-district-pill {
+      background: var(--peach);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-wrap { margin-bottom: 16px; }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: var(--radius-pill);
+      background: repeating-linear-gradient(
+        45deg,
+        var(--pink),
+        var(--pink) 10px,
+        var(--yellow) 10px,
+        var(--yellow) 20px
+      );
+      border-right: 2px solid var(--border);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      animation: slideQuestion 0.3s ease;
+    }
+
+    @keyframes slideQuestion {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .question-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.18rem, 4.3vw, 1.4rem);
+      line-height: 1.45;
+      margin: 0 0 18px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .choice-card {
+      width: 100%;
+      min-height: 62px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      background: #FFFDF8;
+      box-shadow: 0 4px 0 var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--ink);
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      background: var(--yellow);
+      box-shadow: 0 6px 0 var(--border);
+    }
+
+    .choice-card.selected {
+      background: var(--pink);
+      transform: scale(0.98);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .choice-icon-box {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-text {
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       หน้า 3: Loading วิเคราะห์ผล
+       ========================================================================== */
+    .loading-card {
+      text-align: center;
+      padding: 40px 22px;
+      margin-top: 32px;
+      background: linear-gradient(160deg, #FFF7FA, #FFFBEA, #EFFBF6);
+    }
+
+    .loading-svg-wrap {
+      display: inline-block;
+      animation: wiggleSpin 1.2s ease-in-out infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes wiggleSpin {
+      0%, 100% { transform: scale(1) rotate(-5deg); }
+      50% { transform: scale(1.08) rotate(5deg); }
+    }
+
+    .loading-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+    }
+
+    .loading-status {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      min-height: 28px;
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+
+    .loading-dots {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .loading-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      animation: dotPop 0.9s infinite alternate;
+    }
+    .loading-dots span:nth-child(1) { background: var(--pink); animation-delay: 0s; }
+    .loading-dots span:nth-child(2) { background: var(--yellow); animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { background: var(--mint); animation-delay: 0.4s; }
+
+    @keyframes dotPop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    /* ==========================================================================
+       หน้า 4: ผลลัพธ์ + Confetti
+       ========================================================================== */
+    .persona-card {
+      text-align: center;
+      background: linear-gradient(145deg, #FFE4EC 0%, #FFF7D6 52%, #E2FAEE 100%);
+      margin-bottom: 20px;
+    }
+
+    .persona-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .persona-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 4.8vw, 1.85rem);
+      margin: 4px 0 10px;
+      line-height: 1.3;
+    }
+
+    .persona-desc {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 660px;
+      margin: 0 auto 14px;
+    }
+
+    .persona-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vibe-badge {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .shop-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .shop-media {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: var(--yellow);
+      border-bottom: 3px solid var(--border);
+      overflow: hidden;
+    }
+
+    .shop-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shop-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .shop-fallback.cat-savory { background: linear-gradient(135deg, #FFE2C7, var(--peach)); }
+    .shop-fallback.cat-cafe { background: linear-gradient(135deg, #D9F7E6, var(--mint)); }
+    .shop-fallback.cat-bakery { background: linear-gradient(135deg, #FFD8E4, var(--pink)); }
+
+    .shop-fallback-label {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+    }
+
+    .cat-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cat-ribbon.savory { background: var(--peach); }
+    .cat-ribbon.cafe { background: var(--mint); }
+    .cat-ribbon.bakery { background: var(--pink); }
+
+    .price-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .shop-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .shop-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .shop-name {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .rating-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shop-area {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin: -4px 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .menu-section-title {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .menu-pill {
+      background: #FFF7E2;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .review-box {
+      background: #F9F6FF;
+      border: 2px dashed #C7B2D6;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .review-author {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .match-reason {
+      background: #ECFCF4;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .match-reason-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+    }
+
+    .shop-footer {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .credit-line {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .actions-bar .btn {
+      flex: 1 1 180px;
+      max-width: 260px;
+    }
+
+    /* Confetti Layer */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -18px;
+      width: 11px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border);
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      z-index: 120;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <!-- ของตกแต่ง SVG ลอยเบาๆ -->
+  <div class="floating-doodles" aria-hidden="true">
+    <svg class="doodle d1" width="42" height="42" viewBox="0 0 40 40">
+      <path d="M20 3 L24.5 14 L36 15.2 L27 23 L29.5 35 L20 28.8 L10.5 35 L13 23 L4 15.2 L15.5 14 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle d2" width="38" height="38" viewBox="0 0 40 40">
+      <path d="M20 34 C10 26 5 20 5 13 C5 8 9 5 13.5 5 C16.5 5 19 6.8 20 9 C21 6.8 23.5 5 26.5 5 C31 5 35 8 35 13 C35 20 30 26 20 34 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle d3" width="54" height="36" viewBox="0 0 60 40">
+      <path d="M16 32 H46 C52 32 55 27 54 22 C53 17 48 15 44 16 C42 9 35 6 28 8 C22 9 19 14 18 18 C12 18 8 22 9 27 C10 30 13 32 16 32 Z" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle d4" width="40" height="40" viewBox="0 0 40 40">
+      <path d="M8 22 C8 14 14 11 20 11 C26 11 32 14 32 22 C32 26 28 29 20 29 C12 29 8 26 8 22 Z" fill="#FFC999" stroke="#432C3E" stroke-width="2.4"/>
+      <path d="M14 13 L13 28 M26 13 L27 28" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <svg class="doodle d5" width="34" height="34" viewBox="0 0 40 40">
+      <path d="M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle d6" width="36" height="36" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="12" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.5" stroke-dasharray="5 4"/>
+    </svg>
+  </div>
+
+  <div id="confetti-layer" class="confetti-container" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="app-shell" class="app-shell">
+    <!-- ========================================================================
+         หน้า 1: Landing / เลือกอำเภอ
+         ======================================================================== -->
+    <section id="screen-landing" class="screen active" aria-labelledby="landing-title">
+      <div class="sticker-card hero-box">
+        <div class="mascot-badge" aria-hidden="true">
+          <!-- มาสคอตน้องแมวนักชิม SVG -->
+          <svg width="62" height="62" viewBox="0 0 64 64">
+            <path d="M15 22 L11 8 L25 16 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M49 22 L53 8 L39 16 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="34" r="21" fill="#FFC999" stroke="#432C3E" stroke-width="3"/>
+            <circle cx="24" cy="32" r="2.8" fill="#432C3E"/>
+            <circle cx="40" cy="32" r="2.8" fill="#432C3E"/>
+            <ellipse cx="18" cy="38" rx="4" ry="2.4" fill="#FF85A6" opacity="0.8"/>
+            <ellipse cx="46" cy="38" rx="4" ry="2.4" fill="#FF85A6" opacity="0.8"/>
+            <path d="M27 39 Q32 44 37 39" fill="none" stroke="#432C3E" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M22 50 H42 C42 56 37 59 32 59 C27 59 22 56 22 50 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="2.6"/>
+            <path d="M27 46 L27 50 M32 45 L32 50 M37 46 L37 50" stroke="#FF85A6" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="landing-title" class="brand-title">กินอะไรดีกิ๊กกิ๊กกิ๊ก</h1>
+        <p class="brand-sub">
+          ตอบควิซทายนิสัยสายกิน 5 ข้อ เดี๋ยวเราแอบสแกนเคมีความหิวแล้วจัดเซต
+          <strong>อาหารคาว + คาเฟ่ + เบเกอรี่</strong> ร้านจริงในอุดรฯ ให้แบบไม่ซ้ำจำเจ!
+        </p>
+        <span class="pill-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          คัดร้านจริง 54 ร้านทั่ว 3 อำเภออุดรธานี
+        </span>
+      </div>
+
+      <h2 class="section-heading">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.6 8.1 2.5 12 2.5 C15.9 2.5 19 5.6 19 9.5 C19 14.5 12 21 12 21 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.2"/>
+          <circle cx="12" cy="9.5" r="2.5" fill="#FFFFFF" stroke="#432C3E" stroke-width="2"/>
+        </svg>
+        วันนี้อยากไปตะลุยกินที่อำเภอไหนดี?
+      </h2>
+
+      <div class="district-list" role="list">
+        <button class="district-card" data-district="mueang" data-color="pink" role="listitem">
+          <div class="district-icon" aria-hidden="true">
+            <!-- SVG เมืองอุดรธานี -->
+            <svg width="42" height="42" viewBox="0 0 44 44">
+              <rect x="6" y="18" width="12" height="20" rx="3" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.4"/>
+              <rect x="16" y="10" width="14" height="28" rx="3" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.4"/>
+              <rect x="28" y="21" width="10" height="17" rx="3" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.4"/>
+              <rect x="20" y="15" width="3" height="3" rx="0.8" fill="#432C3E"/>
+              <rect x="25" y="15" width="3" height="3" rx="0.8" fill="#432C3E"/>
+              <rect x="20" y="21" width="3" height="3" rx="0.8" fill="#432C3E"/>
+              <rect x="25" y="21" width="3" height="3" rx="0.8" fill="#432C3E"/>
+              <path d="M10 38 H36" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="district-info">
+            <h3>อำเภอเมืองอุดรธานี</h3>
+            <p>เมืองใหญ่ร้านเด็ดเพียบ! ครบทั้งตำนานเวียดนาม คาเฟ่คูลๆ และขนมอบสุดปัง</p>
+            <span class="district-meta">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFC999" stroke="#432C3E" stroke-width="2.2"/><path d="M8 12 L11 15 L16 9" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/></svg>
+              18 ร้านเด็ด (มีรูปจริงครบทุกร้าน)
+            </span>
+          </div>
+          <span class="district-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 6 L16 12 L9 18" fill="none" stroke="#432C3E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+
+        <button class="district-card" data-district="bandung" data-color="mint" role="listitem">
+          <div class="district-icon" aria-hidden="true">
+            <!-- SVG บ้านดุง (ใบไม้ธรรมชาติ + ยอดพญานาค/ซุ้มประตู) -->
+            <svg width="42" height="42" viewBox="0 0 44 44">
+              <path d="M10 34 C10 20 18 11 33 10 C32 25 24 34 10 34 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M10 34 C16 27 22 21 29 15" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="14" cy="14" r="5" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/>
+              <path d="M8 37 H36" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="district-info">
+            <h3>อำเภอบ้านดุง</h3>
+            <p>สายบุญแวะคำชะโนดแล้วห้ามพลาด ของแซ่บอีสาน คาเฟ่ริมน้ำ และเค้กโฮมเมด</p>
+            <span class="district-meta">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.2"/><path d="M8 12 L11 15 L16 9" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/></svg>
+              18 ร้านเด็ด (คาว / คาเฟ่ / เบเกอรี่)
+            </span>
+          </div>
+          <span class="district-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 6 L16 12 L9 18" fill="none" stroke="#432C3E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+
+        <button class="district-card" data-district="kumphawapi" data-color="blue" role="listitem">
+          <div class="district-icon" aria-hidden="true">
+            <!-- SVG กุมภวาปี (ดอกบัวแดงทะเลบัวแดง) -->
+            <svg width="42" height="42" viewBox="0 0 44 44">
+              <path d="M22 10 C27 16 27 24 22 30 C17 24 17 16 22 10 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M22 30 C14 27 10 20 12 14 C16 16 20 22 22 30 Z" fill="#FFD1DF" stroke="#432C3E" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M22 30 C30 27 34 20 32 14 C28 16 24 22 22 30 Z" fill="#FFD1DF" stroke="#432C3E" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M7 34 Q14 31 22 34 Q30 37 37 34" fill="none" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="district-info">
+            <h3>อำเภอกุมภวาปี</h3>
+            <p>ถิ่นทะเลบัวแดง! มีทั้งเมนูปลา-ไหลบัวสุดยูนีค คาเฟ่ทุ่งนา และขนมปังเกลือตัวดัง</p>
+            <span class="district-meta">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.2"/><path d="M8 12 L11 15 L16 9" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/></svg>
+              18 ร้านเด็ด (คาว / คาเฟ่ / เบเกอรี่)
+            </span>
+          </div>
+          <span class="district-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 6 L16 12 L9 18" fill="none" stroke="#432C3E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="footer-note">ข้อมูลร้านจริงจากรีวิว Wongnai / TrueID / Trip.com / Lemon8 • โปรดเช็กเวลาเปิด-ปิดก่อนออกเดินทางนะกิ๊กกิ๊ก</p>
+    </section>
+
+    <!-- ========================================================================
+         หน้า 2: Quiz 5 ข้อ
+         ======================================================================== -->
+    <section id="screen-quiz" class="screen" aria-labelledby="quiz-question-text">
+      <div class="quiz-topbar">
+        <button id="btn-quiz-back" class="btn btn-back" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 L8 12 L15 18" fill="none" stroke="#432C3E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ย้อนกลับ
+        </button>
+        <span id="quiz-district-label" class="quiz-district-pill">อำเภอเมืองอุดรธานี</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span id="progress-step-text">คำถามที่ 1 / 5</span>
+          <span id="progress-mood-text">เริ่มเช็กเคมีสายกิน!</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-card" class="sticker-card quiz-card">
+        <span id="quiz-kicker" class="question-kicker">ข้อ 1 • โหมดวันหยุด</span>
+        <h2 id="quiz-question-text" class="question-title">...</h2>
+        <div id="quiz-choices" class="choices-grid" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         หน้า 3: Loading
+         ======================================================================== -->
+    <section id="screen-loading" class="screen" aria-live="polite">
+      <div class="sticker-card loading-card">
+        <div class="loading-svg-wrap" aria-hidden="true">
+          <!-- ชามก๋วยเตี๋ยวพาสเทลพร้อมไอน้ำ SVG -->
+          <svg width="88" height="88" viewBox="0 0 80 80">
+            <path d="M26 18 Q23 13 27 9" fill="none" stroke="#FF85A6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 16 Q37 11 41 7" fill="none" stroke="#FF85A6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M54 18 Q51 13 55 9" fill="none" stroke="#FF85A6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 36 L60 22 M25 40 L63 29" stroke="#432C3E" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 40 H66 C66 56 54 66 40 66 C26 66 14 56 14 40 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 66 H52 L49 72 H31 Z" fill="#FFC999" stroke="#432C3E" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="32" cy="51" r="2.3" fill="#432C3E"/>
+            <circle cx="48" cy="51" r="2.3" fill="#432C3E"/>
+            <path d="M36 56 Q40 60 44 56" fill="none" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="loading-title">กำลังวิเคราะห์ไลฟ์สไตล์ของคุณ...</h2>
+        <p id="loading-status-text" class="loading-status">กำลังแอบถามกระเพาะคุณอยู่...</p>
+        <div class="loading-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         หน้า 4: ผลลัพธ์
+         ======================================================================== -->
+    <section id="screen-result" class="screen" aria-labelledby="persona-title">
+      <div class="sticker-card persona-card">
+        <span id="persona-district-kicker" class="persona-kicker">ผลวิเคราะห์สายกินของคุณ</span>
+        <h2 id="persona-title" class="persona-title">...</h2>
+        <p id="persona-desc" class="persona-desc">...</p>
+        <div id="persona-badges" class="persona-badges"></div>
+      </div>
+
+      <div id="results-grid" class="results-grid"></div>
+
+      <div class="actions-bar">
+        <button id="btn-play-again" class="btn btn-pink" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 A8 8 0 1 1 6.5 17.8 M4 12 V7 M4 12 H9" fill="none" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          เล่นอีกครั้ง
+        </button>
+        <button id="btn-change-district" class="btn btn-mint" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          เปลี่ยนอำเภอ
+        </button>
+        <!-- <button id="btn-share-result" class="btn btn-blue" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2.5" fill="#FFFFFF" stroke="#432C3E" stroke-width="2.2"/><path d="M5 16 V6 C5 4.9 5.9 4 7 4 H15" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/></svg>
+          แชร์ผลลัพธ์
+        </button> -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       0. SVG VECTOR ICONS: ชุดไอคอน Vector พาสเทลแทน Emoji
+       ========================================================================== */
+    const UI_SVGS = {
+      sparkle: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      star: `<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#FFC999" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      pin: `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C12 21 6 14.5 6 9.5 C6 6.2 8.7 3.5 12 3.5 C15.3 3.5 18 6.2 18 9.5 C18 14.5 12 21 12 21 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2"/><circle cx="12" cy="9.5" r="2.2" fill="#FFFFFF" stroke="#432C3E" stroke-width="1.8"/></svg>`,
+      menu: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFF1B8" stroke="#432C3E" stroke-width="2"/><path d="M8 12 H16 M12 8 V16" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      bulb: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 H15 M10 21 H14 M12 3 C8.7 3 6 5.7 6 9 C6 11.4 7.4 13.4 9 14.5 V16 H15 V14.5 C16.6 13.4 18 11.4 18 9 C18 5.7 15.3 3 12 3 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      mapBtn: `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C12 21 6 14.5 6 9.5 C6 6.2 8.7 3.5 12 3.5 C15.3 3.5 18 6.2 18 9.5 C18 14.5 12 21 12 21 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.3" fill="#FFFFFF" stroke="#432C3E" stroke-width="2"/></svg>`,
+      catSavory: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 H20 C20 17 16.5 20 12 20 C7.5 20 4 17 4 12 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="2"/><path d="M7 9 L19 5" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      catCafe: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8 H16 V16 C16 18.2 14.2 20 12 20 H10 C7.8 20 6 18.2 6 16 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="2"/><path d="M16 10 H18.5 C19.9 10 21 11.1 21 12.5 C21 13.9 19.9 15 18.5 15 H16" fill="none" stroke="#432C3E" stroke-width="2"/></svg>`,
+      catBakery: `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 H20 V12 L12 8 L4 12 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="7" r="2.5" fill="#FF85A6" stroke="#432C3E" stroke-width="1.8"/></svg>`
+    };
+
+    const FALLBACK_ILLUSTRATIONS = {
+      savory: `<svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true"><path d="M24 22 Q21 16 25 12 M40 19 Q37 13 41 9 M56 22 Q53 16 57 12" fill="none" stroke="#432C3E" stroke-width="2.6" stroke-linecap="round"/><path d="M14 40 H66 C66 56 54 66 40 66 C26 66 14 56 14 40 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="3"/><path d="M20 40 C20 33 29 30 40 30 C51 30 60 33 60 40 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.6"/><circle cx="33" cy="36" r="3" fill="#FF85A6" stroke="#432C3E" stroke-width="2"/><circle cx="48" cy="36" r="3" fill="#BDEFD8" stroke="#432C3E" stroke-width="2"/></svg>`,
+      cafe: `<svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true"><path d="M42 12 L47 28" stroke="#432C3E" stroke-width="3" stroke-linecap="round"/><path d="M25 28 H55 L51 66 H29 Z" fill="#FFFFFF" stroke="#432C3E" stroke-width="3" stroke-linejoin="round"/><path d="M28 42 H52 L50 64 H30 Z" fill="#FFC999" stroke="#432C3E" stroke-width="2.4"/><rect x="22" y="23" width="36" height="7" rx="3.5" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.6"/><circle cx="35" cy="56" r="2.5" fill="#432C3E"/><circle cx="43" cy="59" r="2.5" fill="#432C3E"/><circle cx="46" cy="52" r="2.5" fill="#432C3E"/></svg>`,
+      bakery: `<svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 60 H64 V38 C64 33 58 31 53 31 H27 C22 31 16 33 16 38 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="3" stroke-linejoin="round"/><path d="M16 42 Q24 49 32 42 Q40 49 48 42 Q56 49 64 42" fill="none" stroke="#FF85A6" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="7" fill="#FF85A6" stroke="#432C3E" stroke-width="2.8"/><path d="M40 17 C42 13 46 12 48 14" fill="none" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/></svg>`
+    };
+
+    const QUIZ_SVGS = {
+      bed: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="5" y="16" width="26" height="11" rx="4" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.2"/><rect x="7" y="11" width="9" height="6" rx="3" fill="#FFFFFF" stroke="#432C3E" stroke-width="2"/><path d="M5 27 V31 M31 27 V31" stroke="#432C3E" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      backpack: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="9" y="10" width="18" height="20" rx="6" fill="#FFC999" stroke="#432C3E" stroke-width="2.2"/><path d="M14 10 V7 C14 5.5 22 5.5 22 7 V10" fill="none" stroke="#432C3E" stroke-width="2.2"/><rect x="12" y="19" width="12" height="7" rx="2.5" fill="#FFF1B8" stroke="#432C3E" stroke-width="2"/></svg>`,
+      coffeeBook: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M8 14 H23 V24 C23 27 20.5 29 17.5 29 H13.5 C10.5 29 8 27 8 24 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/><path d="M23 16 H26 C27.7 16 29 17.3 29 19 C29 20.7 27.7 22 26 22 H23" fill="none" stroke="#432C3E" stroke-width="2.2"/><path d="M13 10 Q12 7 14 5 M18 10 Q17 7 19 5" fill="none" stroke="#FF85A6" stroke-width="2" stroke-linecap="round"/></svg>`,
+      party: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M7 29 L14 13 L23 22 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.5" fill="#FFF1B8" stroke="#432C3E" stroke-width="1.8"/><circle cx="29" cy="16" r="2.2" fill="#BDEFD8" stroke="#432C3E" stroke-width="1.8"/><path d="M19 13 L25 7 M22 18 L29 16" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      cat: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M8 15 L6 6 L15 11 Z M28 15 L30 6 L21 11 Z" fill="#FFB6C9" stroke="#432C3E" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="20" r="11" fill="#FFC999" stroke="#432C3E" stroke-width="2.2"/><circle cx="14" cy="19" r="1.7" fill="#432C3E"/><circle cx="22" cy="19" r="1.7" fill="#432C3E"/><path d="M15 23 Q18 26 21 23" fill="none" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      dog: `<svg width="30" height="30" viewBox="0 0 36 36"><ellipse cx="8" cy="19" rx="3.5" ry="7" fill="#FFC999" stroke="#432C3E" stroke-width="2"/><ellipse cx="28" cy="19" rx="3.5" ry="7" fill="#FFC999" stroke="#432C3E" stroke-width="2"/><circle cx="18" cy="19" r="10.5" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/><circle cx="14" cy="18" r="1.7" fill="#432C3E"/><circle cx="22" cy="18" r="1.7" fill="#432C3E"/><circle cx="18" cy="21" r="2" fill="#432C3E"/></svg>`,
+      wolf: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M8 17 L7 6 L16 12 H20 L29 6 L28 17 L25 28 L18 31 L11 28 Z" fill="#BFE3FF" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="19" r="1.7" fill="#432C3E"/><circle cx="22" cy="19" r="1.7" fill="#432C3E"/><path d="M16 25 H20" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      rabbit: `<svg width="30" height="30" viewBox="0 0 36 36"><ellipse cx="13" cy="10" rx="3.2" ry="7" fill="#FFD8E4" stroke="#432C3E" stroke-width="2"/><ellipse cx="23" cy="10" rx="3.2" ry="7" fill="#FFD8E4" stroke="#432C3E" stroke-width="2"/><circle cx="18" cy="22" r="9.5" fill="#FFFFFF" stroke="#432C3E" stroke-width="2.2"/><circle cx="14.5" cy="21" r="1.6" fill="#432C3E"/><circle cx="21.5" cy="21" r="1.6" fill="#432C3E"/><circle cx="18" cy="23.5" r="1.5" fill="#FF85A6"/></svg>`,
+      chili: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M24 9 C26 17 20 27 9 28 C14 23 17 17 17 11 C17 9 22 7 24 9 Z" fill="#FF85A6" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 8 C22 5 25 4 27 5" fill="none" stroke="#432C3E" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      honey: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="9" y="12" width="18" height="17" rx="6" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/><rect x="11" y="8" width="14" height="4" rx="2" fill="#FFC999" stroke="#432C3E" stroke-width="2"/><path d="M12 16 Q15 20 18 16 Q21 20 24 16" fill="none" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      lemon: `<svg width="30" height="30" viewBox="0 0 36 36"><ellipse cx="18" cy="19" rx="11" ry="9" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/><path d="M18 10 C20 6 24 6 26 8 C23 10 20 11 18 10 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="2"/></svg>`,
+      pot: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M7 16 H29 V23 C29 27 25 30 18 30 C11 30 7 27 7 23 Z" fill="#FFC999" stroke="#432C3E" stroke-width="2.2"/><path d="M5 17 H7 M29 17 H31 M13 11 Q12 8 14 6 M22 11 Q21 8 23 6" fill="none" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      minimal: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="7" y="7" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#432C3E" stroke-width="2.2"/><circle cx="15" cy="15" r="3" fill="#FFB6C9" stroke="#432C3E" stroke-width="1.8"/><path d="M10 25 L17 18 L21 22 L24 19 L27 25 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      vintage: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="6" y="10" width="24" height="17" rx="4" fill="#FFC999" stroke="#432C3E" stroke-width="2.2"/><circle cx="15" cy="18.5" r="5" fill="#FFF1B8" stroke="#432C3E" stroke-width="2"/><circle cx="15" cy="18.5" r="1.5" fill="#432C3E"/><path d="M24 15 H26 M24 19 H26 M24 23 H26" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      leaf: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M8 27 C8 15 15 8 28 8 C27 21 20 27 8 27 Z" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 27 L23 13" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      sparkles: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M16 5 L18.5 13.5 L27 16 L18.5 18.5 L16 27 L13.5 18.5 L5 16 L13.5 13.5 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27" cy="9" r="2.5" fill="#FFB6C9" stroke="#432C3E" stroke-width="1.8"/></svg>`,
+      coin: `<svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="18" r="11" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2"/><circle cx="18" cy="18" r="7" fill="none" stroke="#432C3E" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M18 14 V22 M15.5 16 H20.5" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`,
+      wallet: `<svg width="30" height="30" viewBox="0 0 36 36"><rect x="6" y="10" width="24" height="17" rx="4" fill="#BDEFD8" stroke="#432C3E" stroke-width="2.2"/><path d="M21 16 H30 V21 H21 C19.5 21 19.5 16 21 16 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2"/><circle cx="22.5" cy="18.5" r="1.2" fill="#432C3E"/></svg>`,
+      crown: `<svg width="30" height="30" viewBox="0 0 36 36"><path d="M6 25 L9 12 L15 18 L18 10 L21 18 L27 12 L30 25 Z" fill="#FFF1B8" stroke="#432C3E" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="8" r="2" fill="#FFB6C9" stroke="#432C3E" stroke-width="1.8"/></svg>`,
+      heartEye: `<svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="18" r="11" fill="#FFB6C9" stroke="#432C3E" stroke-width="2.2"/><circle cx="14" cy="16" r="2.2" fill="#FFFFFF" stroke="#432C3E" stroke-width="1.6"/><circle cx="22" cy="16" r="2.2" fill="#FFFFFF" stroke="#432C3E" stroke-width="1.6"/><path d="M14 22 Q18 25 22 22" fill="none" stroke="#432C3E" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    /* ==========================================================================
+       1. DATA: ฐานข้อมูลร้านอาหารจริงใน 3 อำเภอของจังหวัดอุดรธานี (ทั้งหมด 54 ร้าน)
+       --------------------------------------------------------------------------
+       วิธีเพิ่มร้านใหม่ หรือแก้รูปภาพ (imageUrl):
+       1) คัดลอกก้อน { id: "...", ... } 1 ก้อน แล้ววางต่อท้ายในอาเรย์ SHOPS
+       2) district ใช้ได้ 3 ค่า: "mueang" (เมืองอุดรฯ), "bandung" (บ้านดุง), "kumphawapi" (กุมภวาปี)
+       3) category ใช้ได้ 3 ค่า: "savory" (อาหารคาว), "cafe" (คาเฟ่), "bakery" (เบเกอรี่)
+       4) ใส่ไฟล์รูปในโฟลเดอร์ images/ (เช่น "images/ud-sav-1.jpg") หรือใส่ URL บนคลาวด์ "https://..."
+          (ถ้าเว้นว่าง "" หรือโหลดรูปไม่ขึ้น เว็บจะแสดงการ์ด SVG Vector พาสเทลให้อัตโนมัติ)
+       ========================================================================== */
+    const DISTRICTS = {
+      mueang: { name: "อำเภอเมืองอุดรธานี", short: "เมืองอุดรฯ" },
+      bandung: { name: "อำเภอบ้านดุง", short: "บ้านดุง" },
+      kumphawapi: { name: "อำเภอกุมภวาปี", short: "กุมภวาปี" }
+    };
+
+    const CATEGORY_META = {
+      savory: { label: "อาหารคาว", iconHtml: UI_SVGS.catSavory },
+      cafe: { label: "คาเฟ่", iconHtml: UI_SVGS.catCafe },
+      bakery: { label: "เบเกอรี่", iconHtml: UI_SVGS.catBakery }
+    };
+
+    const SHOPS = [
+      // ========================================================================
+      // อำเภอเมืองอุดรธานี (mueang) — 18 ร้าน (มีรูปจริงครบ 18/18 ร้าน!)
+      // ========================================================================
+      {
+        id: "ud-sav-1",
+        name: "วีที แหนมเนือง (VT Namnueng)",
+        district: "mueang",
+        category: "savory",
+        tags: ["balanced", "social", "lively", "mid", "cozy"],
+        priceLevel: "฿฿",
+        signatureMenu: ["แหนมเนืองชุดใหญ่", "กุ้งพันอ้อย", "กระยอทอด (ปอเปี๊ยะทอด)"],
+        reviewSnippet: "ร้านใหญ่กว้างขวาง ผักสดสะอาดเติมจุใจ หมูย่างร้อนๆ กินกับน้ำจิ้มกลมกล่อม เสิร์ฟไวเหมาะทั้งมาเป็นแก๊งและครอบครัว",
+        reviewerAlias: "คุณน้องหมูยอสายตี้",
+        ratingText: "ตำนานอุดรฯ (Wongnai)",
+        area: "ถ.โพศรี (หลังวัดโพธิสมภรณ์) / สี่แยกบ้านจั่น",
+        imageUrl: "images/ud-sav-1.jpg",
+        remoteImageUrl: "https://img-prod.api-onscene.com/cdn-cgi/image/format=auto%2Cwidth=640/https://sls-prod.api-onscene.com/partner_files/trueidintrend/318190/cover_image/1%20%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%81_10.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-sav-2",
+        name: "มาดาม พาเท่ห์ 2515 (Madam Pahtehh)",
+        district: "mueang",
+        category: "savory",
+        tags: ["vintage", "balanced", "instagrammable", "mid", "cozy"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ขนมปังสามสหาย", "ข้าวต้มเห็ดหอมชาจีน", "สลัดหลวงพระบาง"],
+        reviewSnippet: "บ้านไม้เก่าวินเทจบรรยากาศอบอุ่น เมนูฟิวชัน 5 สัญชาติหาทานยาก การันตีความอร่อยระดับ Michelin Bib Gourmand",
+        reviewerAlias: "คุณแว่นสายวินเทจ",
+        ratingText: "Michelin Bib Gourmand",
+        area: "ถ.ประจักษ์ศิลปาคม (ใกล้เซ็นทรัลอุดรฯ)",
+        imageUrl: "images/ud-sav-2.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/food/2023/05/14/53d23630-f20f-11ed-b052-e780fd16caeb_webp_original.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-sav-3",
+        name: "ข้าวเปียกอุดร (KAO.PIAK.SEN)",
+        district: "mueang",
+        category: "savory",
+        tags: ["balanced", "minimal", "chill", "mid", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ข้าวเปียกเส้นหมูยอกระดูกอ่อน", "ข้าวเกรียบปากหม้อญวน", "กาแฟไข่เวียดนาม"],
+        reviewSnippet: "ร้านเก่าแก่รีโนเวทใหม่สไตล์โมเดิร์น เส้นข้าวเปียกทำเองเหนียวนุ่มหนึบ น้ำซุปเคี่ยวกลมกล่อมซดคล่องคอ",
+        reviewerAlias: "คุณเส้นหนึบฮีลใจ",
+        ratingText: "Michelin Guide",
+        area: "สี่แยกโรงเรียนหมากแข้ง ถ.ศรีสุข",
+        imageUrl: "images/ud-sav-3.webp",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2024/08/18/9f0b2dd0-5d0e-11ef-b56e-81c1092c3394_webp_original.webp",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-sav-4",
+        name: "คิงส์โอชา (King's Ocha)",
+        district: "mueang",
+        category: "savory",
+        tags: ["budget", "cozy", "balanced", "lively", "chill"],
+        priceLevel: "฿",
+        signatureMenu: ["ไข่กระทะเครื่องแน่น", "สตูว์ซี่โครงหมู", "ปังญวนยัดไส้"],
+        reviewSnippet: "ร้านอาหารเช้าเจ้าเก่าขวัญใจคนเมืองอุดรฯ ไข่กระทะเนยหอมเครื่องแน่น เสิร์ฟร้อนๆ ทานง่ายอิ่มสบายกระเป๋า",
+        reviewerAlias: "คุณนกฮูกตื่นเช้า",
+        ratingText: "ยอดฮิตมื้อเช้า (Wongnai)",
+        area: "ถ.สี่ศรัทธา ต.หมากแข้ง",
+        imageUrl: "images/ud-sav-4.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2022/06/21/4b9da520-f0cc-11ec-9566-9f7f9c5ee22a_original.jpeg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-sav-5",
+        name: "แม่หยา (Mae Ya)",
+        district: "mueang",
+        category: "savory",
+        tags: ["premium", "vintage", "social", "balanced", "sour"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["แกงส้มชะอมกุ้ง", "ราดหน้าทะเล", "ไอศกรีมกล้วยหอมทอดชีส"],
+        reviewSnippet: "ร้านในตำนานคู่เมืองอุดรฯ อาหารไทย-จีน-ทะเลรสชาติละเมียดลงตัว ปิดท้ายด้วยของหวานโบราณสุดคลาสสิก",
+        reviewerAlias: "คุณหนูสายคลาสสิก",
+        ratingText: "ตำนานคู่เมือง (Wongnai)",
+        area: "ถ.อุดรดุษฎี อ.เมืองอุดรฯ",
+        imageUrl: "images/ud-sav-5.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2020/02/24/b9de89e0-28ab-11eb-bed4-0972e345f90c_original.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-sav-6",
+        name: "ส้มตำเจ๊ไก่ (อุดรธานี)",
+        district: "mueang",
+        category: "savory",
+        tags: ["spicy", "sour", "adventurous", "budget", "lively"],
+        priceLevel: "฿",
+        signatureMenu: ["ตำหลวงพระบาง", "ตำกระท้อน / ตำเกาเหลาทะเล", "ไก่ย่าง & คอหมูย่าง"],
+        reviewSnippet: "ส้มตำระดับตำนานเมืองอุดรฯ การันตีด้วย Michelin Guide ปลาร้าสูตรร้านนัวถึงใจ เครื่องแน่นจานโตแซ่บทุกคำ",
+        reviewerAlias: "คุณพริกสิบเม็ด",
+        ratingText: "Michelin Guide (Trip.com)",
+        area: "ถ.อัศวมิตร (ซอยวัดบ้านจิก) ต.หมากแข้ง",
+        imageUrl: "images/ud-sav-6.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1i61h2215cp56mgs15F8F_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+
+      // คาเฟ่ อ.เมืองอุดรฯ (6/6)
+      {
+        id: "ud-caf-1",
+        name: "Dose Factory (โดส แฟคทอรี่)",
+        district: "mueang",
+        category: "cafe",
+        tags: ["vintage", "adventurous", "instagrammable", "premium", "lively"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["Specialty Coffee (Slow Bar)", "เค้กมะพร้าวอ่อน", "สปาเก็ตตี้ฟิวชัน"],
+        reviewSnippet: "คาเฟ่โรงคั่วสไตล์โกดังอินดัสเทรียลลอฟท์เท่ๆ กาแฟคัดพิเศษได้แรงบันดาลใจจากซิดนีย์ มุมถ่ายรูปเพียบ",
+        reviewerAlias: "คุณบาริสต้าสายเท่",
+        ratingText: "คาเฟ่ท็อปฮิต (Wongnai)",
+        area: "ถ.นเรศวร (ย่านบ้านจิก) ต.หมากแข้ง",
+        imageUrl: "images/ud-caf-1.jpg",
+        remoteImageUrl: "https://static.wixstatic.com/media/3bdec4_117fc862da5443deb2122412dab4f5f2~mv2.jpeg/v1/fill/w_1200,h_628,al_c/3bdec4_117fc862da5443deb2122412dab4f5f2~mv2.jpeg",
+        imageCredit: "ภาพจากเว็บไซต์ทางการ Dose Espresso"
+      },
+      {
+        id: "ud-caf-2",
+        name: "Option Coffee Bar",
+        district: "mueang",
+        category: "cafe",
+        tags: ["minimal", "chill", "instagrammable", "mid", "balanced"],
+        priceLevel: "฿฿",
+        signatureMenu: ["กาแฟดริปคัดเมล็ด", "Dirty Coffee", "Coconut Cold Brew"],
+        reviewSnippet: "คาเฟ่มินิมอลโทนขาว-เมทัลลิกคลีนๆ มีตู้ Photobooth ชั้น 2 แสงถ่ายรูปปังและกาแฟดริปมีให้เลือกหลายโทน",
+        reviewerAlias: "คุณมินิมอลสายแชะ",
+        ratingText: "คาเฟ่สายคลีน (Wongnai)",
+        area: "ต.หมากแข้ง อ.เมืองอุดรฯ",
+        imageUrl: "images/ud-caf-2.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2019/09/03/795dca80-2585-11eb-922e-f112c5080038_original.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-caf-3",
+        name: "Beyond Cafe (สาขาหนองประจักษ์)",
+        district: "mueang",
+        category: "cafe",
+        tags: ["social", "cozy", "sweet", "mid", "lively"],
+        priceLevel: "฿฿",
+        signatureMenu: ["มัทฉะมะพร้าว", "ชิโอะปัง (Shio Pan)", "บิงซู & เค้กในตู้"],
+        reviewSnippet: "ร้านกว้างขวางนั่งสบายใกล้หนองประจักษ์ แอร์เย็นฉ่ำ ขนมและเครื่องดื่มมีให้เลือกละลานตา เหมาะมานั่งชิลกับเพื่อน",
+        reviewerAlias: "คุณเป็ดเหลืองหนองประจักษ์",
+        ratingText: "4.4 / 5 (Wongnai)",
+        area: "ริมสวนสาธารณะหนองประจักษ์ อ.เมืองอุดรฯ",
+        imageUrl: "images/ud-caf-3.jpg",
+        remoteImageUrl: "https://www.gourmetandcuisine.com/Images/going_out/eating_out/eating_out_560detail.jpg",
+        imageCredit: "ภาพจากบทความ Gourmet & Cuisine"
+      },
+      {
+        id: "ud-caf-4",
+        name: "Mavin Coffee Roaster (โรงคั่วกาแฟมาวิน)",
+        district: "mueang",
+        category: "cafe",
+        tags: ["balanced", "chill", "minimal", "mid", "cozy"],
+        priceLevel: "฿฿",
+        signatureMenu: ["Casanova Espresso", "Snowwhite Signature", "อเมริกาโน่เมล็ดคั่วเอง"],
+        reviewSnippet: "ขวัญใจคอกาแฟตัวจริง! โรงคั่วท้องถิ่นที่เลือกระดับความเข้มตามรสนิยมส่วนตัวได้ บรรยากาศนั่งสบายคุยเพลิน",
+        reviewerAlias: "คุณเมล็ดคั่วกลาง",
+        ratingText: "โรงคั่วขวัญใจคอกาแฟ (Wongnai)",
+        area: "ถ.เทพารักษ์ (หลัง รพ.ศูนย์อุดรฯ)",
+        imageUrl: "images/ud-caf-4.png",
+        remoteImageUrl: "https://mavincoffeeroaster.com/wp-content/uploads/2023/03/CoverMavinHome2.png",
+        imageCredit: "ภาพจากเว็บไซต์ทางการ Mavin Coffee Roaster"
+      },
+      {
+        id: "ud-caf-5",
+        name: "Under The Tree (ใต้ร่มไม้)",
+        district: "mueang",
+        category: "cafe",
+        tags: ["cozy", "vintage", "nature", "sweet", "chill"],
+        priceLevel: "฿฿",
+        signatureMenu: ["Under The Tree Latte", "Red Velvet Cake", "ทาร์ตบลูเบอร์รี"],
+        reviewSnippet: "คาเฟ่โฮมมี่ประตูสีแดงสดในสวนร่มรื่น อบอุ่นเหมือนบ้านพักกลางสวนอังกฤษ เครื่องดื่มละมุนและเค้กไม่แห้ง",
+        reviewerAlias: "คุณกระต่ายประตูแดง",
+        ratingText: "4.3 / 5 (Wongnai)",
+        area: "ถ.ประชารักษา อ.เมืองอุดรฯ",
+        imageUrl: "images/ud-caf-5.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2020/05/27/a3e75d00-3f04-11eb-b427-e9b4ac34c632_original.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-caf-6",
+        name: "Barn Naa Cafe (บ้านนา คาเฟ่)",
+        district: "mueang",
+        category: "cafe",
+        tags: ["nature", "instagrammable", "chill", "adventurous", "sweet"],
+        priceLevel: "฿฿",
+        signatureMenu: ["เค้กมะพร้าวอ่อน", "ทาร์ตลิ้นจี่กุหลาบ", "เครื่องดื่มผลไม้โซดา"],
+        reviewSnippet: "คาเฟ่โรงนาสีขาวท่ามกลางทุ่งนาและสวนดอกไม้ บรรยากาศฮีลใจหลบความวุ่นวาย ถ่ายรูปสวยทุกมุม",
+        reviewerAlias: "คุณดอกไม้ริมทุ่ง",
+        ratingText: "คาเฟ่วิวธรรมชาติ (Wongnai)",
+        area: "ต.หมูม่น อ.เมืองอุดรฯ",
+        imageUrl: "images/ud-caf-6.png",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2020/05/14/925f73b0-4c4b-11ec-b0aa-69e3faf405ec_original.PNG",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Travel"
+      },
+
+      // เบเกอรี่ อ.เมืองอุดรฯ (6/6)
+      {
+        id: "ud-bak-1",
+        name: "MENG Bakery / The Sitney (เม้ง เบเกอรี่)",
+        district: "mueang",
+        category: "bakery",
+        tags: ["budget", "cozy", "sweet", "balanced", "chill"],
+        priceLevel: "฿",
+        signatureMenu: ["ขนมปังสังขยาไส้เยิ้ม", "ชีสเค้กหน้าผลไม้สด", "เอแคลร์ & ปังไข่เค็มลาวา"],
+        reviewSnippet: "ร้านเบเกอรี่ขวัญใจคนท้องถิ่น อบสดใหม่ทุกวัน ขนมปังนุ่มมากและชีสเค้กในโซนคาเฟ่ The Sitney ก็ละลายในปาก",
+        reviewerAlias: "คุณแก้มสังขยา",
+        ratingText: "ขวัญใจคนท้องถิ่น (Lemon8 / Wongnai)",
+        area: "หลัง รร.สตรีราชินูทิศ & ถ.นเรศวร",
+        imageUrl: "images/ud-bak-1.jpg",
+        remoteImageUrl: "https://i.postimg.cc/N09v7gbt/ud-bak-1.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "ud-bak-2",
+        name: "LE BONHEUR PÂTISSERIE",
+        district: "mueang",
+        category: "bakery",
+        tags: ["premium", "vintage", "nature", "balanced", "instagrammable"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["La Poire Rouge (ลูกแพร์โพชไวน์แดง)", "Truffles au Chocolat et Orange", "บานอฟฟี่ฝรั่งเศส"],
+        reviewSnippet: "พาสทรีฝรั่งเศสระดับพรีเมียมในซอยร่มรื่น วัตถุดิบนำเข้าประณีตเหมือนงานศิลปะ รสชาติลุ่มลึกไม่หวานเลี่ยน",
+        reviewerAlias: "คุณมาดามครัวซองต์",
+        ratingText: "4.4 / 5 (Wongnai / Lemon8)",
+        area: "ซอยจันทร์เจริญสุข / จุลแก้ว ต.หมากแข้ง",
+        imageUrl: "images/ud-bak-2.jpg",
+        remoteImageUrl: "https://i.postimg.cc/SK2b7yVp/ud-bak-2.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "ud-bak-3",
+        name: "Sugar Rush (ชูการ์ รัช อุดรธานี)",
+        district: "mueang",
+        category: "bakery",
+        tags: ["minimal", "sweet", "budget", "cozy", "instagrammable"],
+        priceLevel: "฿",
+        signatureMenu: ["ไดฟูกุครีมชีสสตรอว์เบอร์รี", "ไดฟูกุองุ่น / กีวีสด", "เค้ก & ขนมปังโฮมเมด"],
+        reviewSnippet: "ขวัญใจสายหวานงบน่ารัก เริ่มต้นหลักสิบ ขนมโฮมเมดเต็มตู้โดยเฉพาะโมจิไดฟูกุครีมชีสผลไม้สดลูกโตฟินมาก",
+        reviewerAlias: "คุณไดฟูกุครีมชีส",
+        ratingText: "สายหวานสุดคุ้ม (Lemon8)",
+        area: "ริมหนองประจักษ์ / หลัง รพ.ศูนย์อุดรฯ",
+        imageUrl: "images/ud-bak-3.webp",
+        remoteImageUrl: "https://i.postimg.cc/8CJgB1w8/ud-bak-3.webp",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "ud-bak-4",
+        name: "Bake A Wish (เซ็นทรัล อุดรธานี)",
+        district: "mueang",
+        category: "bakery",
+        tags: ["sweet", "mid", "lively", "minimal", "social"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ชูครีมวานิลลา / มัทฉะ", "เค้กชิ้นเล็กสไตล์ญี่ปุ่น", "สตรอว์เบอร์รีชอร์ตเค้ก"],
+        reviewSnippet: "ชูครีมแป้งบางไส้ครีมทะลักและเค้กชิ้นเล็กสไตล์ญี่ปุ่น หยิบชิมได้หลายรสในราคาน่ารัก เดินช้อปปิ้งแล้วแวะง่าย",
+        reviewerAlias: "คุณชูครีมญี่ปุ่น",
+        ratingText: "ยอดนิยมสายชูครีม (SaleHere)",
+        area: "ชั้น G เซ็นทรัล อุดรธานี",
+        imageUrl: "images/ud-bak-4.jpg",
+        remoteImageUrl: "https://img-v2.salehere.co.th/p/1200x0/2021/05/05/ilqpbls4amiy.jpg",
+        imageCredit: "ภาพจากบทความ SaleHere"
+      },
+      {
+        id: "ud-bak-5",
+        name: "Better Half Bakehouse",
+        district: "mueang",
+        category: "bakery",
+        tags: ["balanced", "minimal", "chill", "mid", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ชิโอะปัง (Shio Pan) กรอบนอกฉ่ำเนย", "Almond Croissant", "มาดแลน & ทาร์ตไข่"],
+        reviewSnippet: "เบคเฮาส์มินิมอลใกล้สนามบินที่กลิ่นเนยหอมฟุ้ง ขนมปังเกลือและครัวซองต์อบใหม่หมดไวมากเพราะอร่อยจริง",
+        reviewerAlias: "คุณชิโอะปังฉ่ำเนย",
+        ratingText: "ท็อปเบคเฮาส์อุดรฯ (TrueID)",
+        area: "ถ.พรหมประกาย (ใกล้สนามบินอุดรฯ)",
+        imageUrl: "images/ud-bak-5.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2020/01/13/795960e0-27fa-11eb-b327-4b0c5ffe29ae_original.jpeg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "ud-bak-6",
+        name: "After You Dessert Cafe (เซ็นทรัล อุดรฯ)",
+        district: "mueang",
+        category: "bakery",
+        tags: ["sweet", "social", "lively", "premium", "instagrammable"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["ชิบูย่าฮันนี่โทสต์", "ขนมปังเนยโสด / นมโสด", "คากิโกริชาไทย"],
+        reviewSnippet: "สายของหวานตัวแม่ต้องมาร้านนี้ โทสต์กรอบนอกชุ่มเนยข้างใน กินคู่ไอศกรีมและปังเนยโสดคือฟินระดับสิบ",
+        reviewerAlias: "คุณเนยโสดสายเปย์",
+        ratingText: "ฮิตตลอดกาล (SaleHere)",
+        area: "ชั้น 1 เซ็นทรัล อุดรธานี",
+        imageUrl: "images/ud-bak-6.jpg",
+        remoteImageUrl: "https://img-v2.salehere.co.th/p/1200x0/2023/02/02/hw9z9rmopegl.jpg",
+        imageCredit: "ภาพจากบทความ SaleHere"
+      },
+
+      // ========================================================================
+      // อำเภอบ้านดุง (bandung) — 18 ร้าน (มีรูปจริง 15/18 ร้าน!)
+      // ========================================================================
+      {
+        id: "bd-sav-1",
+        name: "ครัวอยุธยา เด๋ กุ้งเผา คำชะโนด",
+        district: "bandung",
+        category: "savory",
+        tags: ["premium", "social", "balanced", "sour", "nature"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["กุ้งเผาน้ำจิ้มซีฟู้ด", "ปลาทอดราดพริก & ไก่ย่าง", "ส้มตำถาดรสเด็ด"],
+        reviewSnippet: "ร้านไทย-อีสานและซีฟู้ดใกล้คำชะโนด กุ้งเผาตัวโตสดเด้งพร้อมน้ำจิ้มแซ่บ ร้านสะอาดบริการดีเหมาะพาครอบครัวแวะอิ่มใหญ่",
+        reviewerAlias: "คุณกุ้งเด้งสายบุญ",
+        ratingText: "4.6+ ดาวโซนคำชะโนด (Trip.com)",
+        area: "ต.บ้านม่วง ก่อนถึงคำชะโนด 200 ม.",
+        imageUrl: "images/bd-sav-1.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi2e224x90xmkv9yE26D_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "bd-sav-2",
+        name: "ร้านดิบดี (DIPDEE)",
+        district: "bandung",
+        category: "savory",
+        tags: ["vintage", "lively", "social", "spicy", "mid"],
+        priceLevel: "฿฿",
+        signatureMenu: ["สามชั้นคั่วพริกเกลือ", "กุ้งคั่วพริกเกลือ", "เมนูหม่าล่า & ของแกล้ม"],
+        reviewSnippet: "ร้านนั่งชิลสไตล์วินเทจอบอุ่นใจกลางบ้านดุง อาหารจานเด็ดคั่วพริกเกลือหอมกรอบถูกใจสายแฮงเอาท์ช่วงเย็น",
+        reviewerAlias: "คุณคั่วพริกเกลือสายชิล",
+        ratingText: "ยอดฮิตใจกลางบ้านดุง (TrueID)",
+        area: "ถนนเส้นสอง ตรงข้ามบ้านดุงการพิมพ์",
+        imageUrl: "images/bd-sav-2.webp",
+        remoteImageUrl: "https://img-prod.api-onscene.com/cdn-cgi/image/format=auto%2Cwidth=640/https://cms.dmpcdn.com/ugcarticle/2026/07/31/05409600-8ca4-11f1-ba5d-fd04201c9f01_webp_original.webp",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "bd-sav-3",
+        name: "ตำ-ยำแสบดาก by ครูโจอี้",
+        district: "bandung",
+        category: "savory",
+        tags: ["spicy", "sour", "adventurous", "lively", "budget"],
+        priceLevel: "฿",
+        signatureMenu: ["ตำปลาร้านัวจัดจ้าน", "ยำแซ่บถึงเครื่อง", "ไก่ทอดกรอบ"],
+        reviewSnippet: "ชื่อร้านก็บอกความจี๊ดแล้ว! โดดเด่นเรื่องส้มตำและยำรสเผ็ดเปรี้ยวสะใจ สายแซ่บตัวจริงต้องมาลอง",
+        reviewerAlias: "คุณซี้ดระดับสิบ",
+        ratingText: "ส้มตำในตำนานบ้านดุง (Trip.com)",
+        area: "เขตเทศบาล อ.บ้านดุง",
+        imageUrl: "images/bd-sav-3.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi6t224x8upfz9z37710_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "bd-sav-4",
+        name: "ร้านนัวคัก ณ บ้านดุง",
+        district: "bandung",
+        category: "savory",
+        tags: ["spicy", "budget", "social", "adventurous", "cozy"],
+        priceLevel: "฿",
+        signatureMenu: ["ตำถาดนัวคัก", "ลาบ-น้ำตกรสอีสาน", "ปีกไก่ทอด"],
+        reviewSnippet: "ขวัญใจสายนัวประจำบ้านดุง ปลาร้าหอมกลมกล่อม ตำมาจานโตกินกับเพื่อนคือฟินคุ้มราคา",
+        reviewerAlias: "คุณปลาร้าคักๆ",
+        ratingText: "ขวัญใจสายอีสาน (TrueID)",
+        area: "อ.บ้านดุง จ.อุดรธานี",
+        imageUrl: "images/bd-sav-4.jpg",
+        remoteImageUrl: "https://cms.dmpcdn.com/ugcarticle/2019/11/26/b09e9290-27dd-11eb-8408-4153679de319_original.jpeg",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "bd-sav-5",
+        name: "ดาวเรืองจิ้มจุ่ม",
+        district: "bandung",
+        category: "savory",
+        tags: ["spicy", "lively", "social", "mid", "cozy"],
+        priceLevel: "฿฿",
+        signatureMenu: ["จิ้มจุ่มหม้อดินน้ำซุปหอม", "ส้มตำปูปลาร้า", "ลาบ-น้ำตก"],
+        reviewSnippet: "สายหม้อดินและอาหารอีสานต้องแวะ น้ำจิ้มจุ่มรสเด็ดซดร้อนๆ คล่องคอ นั่งสบายกับแก๊งเพื่อน",
+        reviewerAlias: "คุณหม้อดินสายอุ่น",
+        ratingText: "ประมาณ 4.5 ดาว (Wongnai)",
+        area: "ทล.2096 ต.ศรีสุทโธ อ.บ้านดุง",
+        imageUrl: "images/bd-sav-5.jpg",
+        remoteImageUrl: "https://i.ibb.co/n8CXqHmN/eed5f80e20404e669b46ec3d8a668ded.webp",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "bd-sav-6",
+        name: "บู๊ลิ๊มเตี๋ยวตุ๋นยาจีน",
+        district: "bandung",
+        category: "savory",
+        tags: ["balanced", "budget", "chill", "cozy", "minimal"],
+        priceLevel: "฿",
+        signatureMenu: ["ก๋วยเตี๋ยวเนื้อตุ๋นยาจีน", "ก๋วยเตี๋ยวหมูตุ๋นเปื่อยนุ่ม", "ลวกจิ้มน้ำจิ้มสูตรเด็ด"],
+        reviewSnippet: "น้ำซุปตุ๋นยาจีนหอมกลมกล่อมไม่ฉุน เนื้อและหมูตุ๋นเปื่อยนุ่มละลายในปาก ทานง่ายอิ่มสบายในวันอยากซดอะไรอุ่นๆ",
+        reviewerAlias: "คุณซุปยาจีนสายชิล",
+        ratingText: "เตี๋ยวตุ๋นแนะนำ (Wongnai)",
+        area: "เลยแยกธนาคารกสิกรไทย อ.บ้านดุง",
+        imageUrl: "images/bd-sav-6.jpg",
+        remoteImageUrl: "https://i.ibb.co/dwjd7KFp/images.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+
+      // คาเฟ่ อ.บ้านดุง (6/6)
+      {
+        id: "bd-caf-1",
+        name: "Vassana Cafe คำชะโนด (วาสนา คาเฟ่)",
+        district: "bandung",
+        category: "cafe",
+        tags: ["nature", "instagrammable", "chill", "mid", "adventurous"],
+        priceLevel: "฿฿",
+        signatureMenu: ["Coconut Matcha (มัทฉะน้ำมะพร้าวสด)", "อเมริกาโน่ลิ้นจี่", "ข้าวไข่ข้นกุ้งซอสต้มยำ"],
+        reviewSnippet: "คาเฟ่สไตล์ทรอปิคอลร่มรื่นในวาสนาปาร์ค รีสอร์ท มีโซนห้องแอร์และมุมริมน้ำ มัทฉะมะพร้าวสดคือสดชื่นมาก",
+        reviewerAlias: "คุณสายเขียวคำชะโนด",
+        ratingText: "คาเฟ่ฮิตคำชะโนด (Wongnai)",
+        area: "ต.วังทอง เส้นทางหลักก่อนถึงคำชะโนด",
+        imageUrl: "images/bd-caf-1.jpg",
+        remoteImageUrl: "https://static.wixstatic.com/media/0ee555_193c94f148ab4d8e8790c11ec3f58a78~mv2.jpg/v1/fill/w_1500,h_1000,al_c/0ee555_193c94f148ab4d8e8790c11ec3f58a78~mv2.jpg",
+        imageCredit: "ภาพจากเว็บไซต์ทางการ Vassana Park Resort"
+      },
+      {
+        id: "bd-caf-2",
+        name: "Anna's Cafe (แอนนา คาเฟ่)",
+        district: "bandung",
+        category: "cafe",
+        tags: ["minimal", "instagrammable", "cozy", "mid", "social"],
+        priceLevel: "฿฿",
+        signatureMenu: ["มัทฉะมะพร้าว", "ยูซุโคลด์บรูว์", "พิซซ่าเตาถ่านแป้งนุ่ม"],
+        reviewSnippet: "คาเฟ่บ้านสวนตกแต่งคลีนๆ น่ารักทันสมัย มุมถ่ายรูปเพียบ แถมยังมีพิซซ่าเตาถ่านเครื่องแน่นไว้กินคู่กาแฟด้วย",
+        reviewerAlias: "คุณสาวคลีนสายแชะ",
+        ratingText: "คาเฟ่ยอดนิยมบ้านดุง (Trip.com)",
+        area: "ถ.บ้านดุง-สุมเส้า (ใกล้แยกบิ๊กซีบ้านดุง)",
+        imageUrl: "images/bd-caf-2.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi4y224x94dgzyy2194E_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "bd-caf-3",
+        name: "Ozone Cafe (โอโซนคาเฟ่ บ้านดุง)",
+        district: "bandung",
+        category: "cafe",
+        tags: ["nature", "lively", "social", "chill", "adventurous"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ดัลโกน่าคอฟฟี่มะพร้าว", "ครัวซองต์สูตรพิเศษ", "ยำวุ้นเส้นโบราณ"],
+        reviewSnippet: "คาเฟ่สวนป่ามีละอองไอน้ำเย็นฉ่ำ วิวทะเลสาบ/บ่อเกลือ และมีน้องเต่า-แพรี่ด็อกให้ชมด้วย มาเป็นแก๊งสนุกสุดๆ",
+        reviewerAlias: "คุณโอโซนสายธรรมชาติ",
+        ratingText: "คาเฟ่สวนป่า (Lemon8)",
+        area: "ใกล้บริเวณบ่อเกลือ อ.บ้านดุง",
+        imageUrl: "images/bd-caf-3.webp",
+        remoteImageUrl: "https://i.postimg.cc/PJhGj1H8/bd-caf-3.webp",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "bd-caf-4",
+        name: "Rieto Cafe' (ริเอโต้ คาเฟ่)",
+        district: "bandung",
+        category: "cafe",
+        tags: ["vintage", "minimal", "chill", "premium", "instagrammable"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["คาราเมลมัคคิอาโต้", "อิตาเลียนโซดาดับร้อน", "เค้กหน้านิ่ม"],
+        reviewSnippet: "คาเฟ่ลอฟท์ผสมยุโรปอบอุ่นติดสระน้ำสีเขียวมรกต นั่งมองน้ำทอดสายตาสบายใจบนเส้นทางคำชะโนด",
+        reviewerAlias: "คุณมรกตริมสระ",
+        ratingText: "คาเฟ่วิวสระน้ำ (Wongnai)",
+        area: "ทางหลวงหมายเลข 2096 เส้นไปคำชะโนด",
+        imageUrl: "images/bd-caf-4.jpg",
+        remoteImageUrl: "https://static.wixstatic.com/media/38a82a_bbb615e74917467f9257e9c169415833~mv2.jpg/v1/fill/w_853,h_1280,al_c,q_85/38a82a_bbb615e74917467f9257e9c169415833~mv2.jpg",
+        imageCredit: "ภาพจากบทความรีวิว TravelByW"
+      },
+      {
+        id: "bd-caf-5",
+        name: "500/20 สเปเชียลตี้ คอฟฟี่",
+        district: "bandung",
+        category: "cafe",
+        tags: ["budget", "minimal", "chill", "balanced", "cozy"],
+        priceLevel: "฿",
+        signatureMenu: ["Specialty Coffee คัดพิเศษ", "เมนูเครื่องดื่มซิกเนเจอร์", "ขนมปังปิ้งทานเล่น"],
+        reviewSnippet: "ร้านกาแฟสเปเชียลตี้ที่ราคาเป็นกันเองเริ่มต้นหลักสิบ เครื่องดื่มชงดีมีคุณภาพ เหมาะแวะเติมคาเฟอีนแบบชิลๆ",
+        reviewerAlias: "คุณเอสเปรสโซ่คุ้มค่า",
+        ratingText: "สเปเชียลตี้ราคาน่ารัก (Trip.com)",
+        area: "อ.บ้านดุง จ.อุดรธานี",
+        imageUrl: "images/bd-caf-5.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi4a224x9499i9zx1A33_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "bd-caf-6",
+        name: "S.iri Cafe (ศิริ คาเฟ่)",
+        district: "bandung",
+        category: "cafe",
+        tags: ["cozy", "minimal", "sweet", "mid", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["แบล็คโกโก้เข้มข้น", "เค้กนมสดมะพร้าวอ่อน", "คุกกี้นมสดโฮมเมด"],
+        reviewSnippet: "คาเฟ่ 2 ชั้นสไตล์เกาหลี-ญี่ปุ่นคุมโทนละมุน มีมุมเครื่องเล่นแผ่นเสียงและกระจกทรงเก๋ แบล็คโกโก้กับเค้กมะพร้าวดีมาก",
+        reviewerAlias: "คุณศิริสายมินิมอล",
+        ratingText: "คาเฟ่เกาหลีบ้านดุง (Lemon8)",
+        area: "ตัวอำเภอบ้านดุง (ใกล้คำชะโนด)",
+        imageUrl: "images/bd-caf-6.jpg",
+        remoteImageUrl: "https://i.postimg.cc/tJy0jFbx/bd-caf-6.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+
+      // เบเกอรี่ อ.บ้านดุง (6 ร้าน — มีรูปจริง 5/6 ร้าน)
+      {
+        id: "bd-bak-1",
+        name: "ชายอุดรเบเกอรี่ (Chai Udon Bakery)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["budget", "sweet", "balanced", "cozy", "vintage"],
+        priceLevel: "฿",
+        signatureMenu: ["เค้กนมสดไขมันต่ำ", "เอแคลร์ไส้นมสดโฮมเมด", "เค้กแยมส้ม & เค้กวันเกิดแฟนซี"],
+        reviewSnippet: "ร้านเบเกอรี่เก่าแก่คู่บ้านดุง ขนมปังและเค้กนมสดทำใหม่ทุกวัน ไอเดียแต่งเค้กสร้างสรรค์ ราคาย่อมเยา",
+        reviewerAlias: "คุณเค้กนมสดบ้านดุง",
+        ratingText: "เบเกอรี่คู่บ้านดุง (Wongnai)",
+        area: "ทางหลวงแผ่นดิน 2096 อ.บ้านดุง",
+        imageUrl: "images/bd-bak-1.jpg",
+        remoteImageUrl: "https://i.ytimg.com/vi/au25EgGY86c/hqdefault.jpg",
+        imageCredit: "ภาพจากคลิปรีวิวร้านบน YouTube"
+      },
+      {
+        id: "bd-bak-2",
+        name: "ในป่าคาเฟ่ บ้านดุง (Tree House Cafe)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["nature", "cozy", "sweet", "mid", "chill"],
+        priceLevel: "฿฿",
+        signatureMenu: ["เค้กโฮมเมดอบสดใหม่", "เครื่องดื่มเย็นชื่นใจในสวน", "เมนูทานเล่นราคาน่ารัก"],
+        reviewSnippet: "คาเฟ่บรรยากาศสวนป่าร่มรื่นแต่มีโซนห้องแอร์เย็นสบาย เสิร์ฟเค้กโฮมเมดทำสดใหม่คู่เครื่องดื่มในราคากันเอง",
+        reviewerAlias: "คุณเค้กในสวนป่า",
+        ratingText: "คาเฟ่ขนมโฮมเมด (Lemon8)",
+        area: "อ.บ้านดุง จ.อุดรธานี",
+        imageUrl: "images/bd-bak-2.jpg",
+        remoteImageUrl: "https://i.postimg.cc/dtsMNRn6/bd-bak-2.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "bd-bak-3",
+        name: "Cafe Vie Nouvelle (สาขาศรีสุทโธ)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["chill", "mid", "sweet", "nature", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["เค้กโฮมเมดประจำวัน", "กาแฟ & เครื่องดื่มน้ำผลไม้", "เบเกอรี่ทานคู่ชา"],
+        reviewSnippet: "สาขาของคาเฟ่ดังจากเมืองอุดรฯ ใกล้ รพ.สมเด็จพระยุพราชบ้านดุง มีเค้ก เบเกอรี่ และเครื่องดื่มครบสำหรับแวะพัก",
+        reviewerAlias: "คุณขนมหวานหลังไหว้พระ",
+        ratingText: "ร้านเค้กโซนคำชะโนด (Wongnai)",
+        area: "ใกล้ รพ.สมเด็จพระยุพราชบ้านดุง",
+        imageUrl: "images/bd-bak-3.jpg",
+        remoteImageUrl: "https://i.ibb.co/zTK9G1f1/5610da6122834efd8afcde01f789cc2b.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "bd-bak-4",
+        name: "LONGRUN COFFEE (ของว่าง & คาเฟ่โฮมเมด)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["vintage", "cozy", "balanced", "sour", "chill"],
+        priceLevel: "฿",
+        signatureMenu: ["เบเกอรี่ทานเล่น & ขนมโฮมเมด", "อเมริกาโน่ฮันนี่เลมอน", "เครื่องดื่มนมอัลมอนด์/โอ๊ต"],
+        reviewSnippet: "ร้านสไตล์เรโทรอบอุ่นของเจ้าของนักวิ่ง มีน้องแมวคอยต้อนรับ นั่งกินขนมคู่เครื่องดื่มนมทางเลือกคือสบายใจสุดๆ",
+        reviewerAlias: "คุณทาสแมวสายวิ่ง",
+        ratingText: "คาเฟ่เรโทรมีน้องแมว (Trip.com)",
+        area: "ชุมชนบ้านหนองหินเหนือ อ.บ้านดุง",
+        imageUrl: "images/bd-bak-4.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi6o224x95omnqes5DA1_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "bd-bak-5",
+        name: "Mister Donut (สาขาบิ๊กซี บ้านดุง)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["budget", "sweet", "lively", "social", "balanced"],
+        priceLevel: "฿",
+        signatureMenu: ["พอนเดอริงเนื้อหนึบ", "โดนัทช็อกโกแลต", "โดนัทไส้ครีม"],
+        reviewSnippet: "ซื้อทานเล่นง่ายหรือเหมาเป็นกล่องแชร์กับเพื่อนก็คุ้ม พอนเดอริงเหนียวนุ่มหวานกำลังดี",
+        reviewerAlias: "คุณพอนเดอริงหนุบหนับ",
+        ratingText: "ขนมทานเล่นยอดฮิต (Lemon8)",
+        area: "บิ๊กซี บ้านดุง",
+        imageUrl: "images/bd-bak-5.webp",
+        remoteImageUrl: "https://i.postimg.cc/zXzm2wpj/bd-bak-5.webp",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "bd-bak-6",
+        name: "Dairy Queen (สาขาบิ๊กซี บ้านดุง)",
+        district: "bandung",
+        category: "bakery",
+        tags: ["sweet", "budget", "lively", "adventurous", "social"],
+        priceLevel: "฿",
+        signatureMenu: ["บลิซซาร์ดโอรีโอ", "เค้กไอศกรีม", "ซอฟต์เสิร์ฟเคลือบช็อกโกแลต"],
+        reviewSnippet: "วันร้อนๆ ในบ้านดุงต้องเจอของเย็น! บลิซซาร์ดเข้มข้นคว่ำแก้วไม่หก หรือจัดเค้กไอศกรีมก็ฟินทั้งบ้าน",
+        reviewerAlias: "คุณบลิซซาร์ดดับร้อน",
+        ratingText: "ของหวานคลายร้อน (TrueID)",
+        area: "บิ๊กซี บ้านดุง",
+        imageUrl: "images/bd-bak-6.webp",
+        remoteImageUrl: "https://cms.dmpcdn.com/trueyoumerchant/2026/07/01/fd248ce0-753a-11f1-8516-efcface486da_webp_original.webp",
+        imageCredit: "ภาพจากบทความ TrueID"
+      },
+
+      // ========================================================================
+      // อำเภอกุมภวาปี (kumphawapi) — 18 ร้าน (มีรูปจริง 13/18 ร้าน!)
+      // ========================================================================
+      {
+        id: "kp-sav-1",
+        name: "ร้านก๋วยจั๊บเจ้าเก่า (ทางเข้าบ้านน้ำฆ้อง)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["budget", "balanced", "chill", "lively", "cozy"],
+        priceLevel: "฿",
+        signatureMenu: ["ก๋วยจั๊บหมูกรอบชิ้นโต", "เกาเหลาเครื่องแน่น", "น้ำซุปพริกไทยเข้มข้น"],
+        reviewSnippet: "ร้านริมทางเจ้าดังคู่กุมภวาปี เส้นเหนียวนุ่มน้ำซุปหอมพริกไทยเข้มข้น หมูกรอบเด็ดมาก แนะนำไปก่อนบ่ายโมงเพราะหมดไว",
+        reviewerAlias: "คุณหมูกรอบน้ำฆ้อง",
+        ratingText: "เจ้าเก่าคนแน่น (Lemon8)",
+        area: "ทางเข้าบ้านน้ำฆ้อง อ.กุมภวาปี",
+        imageUrl: "images/kp-sav-1.jpg",
+        remoteImageUrl: "https://i.postimg.cc/Y96VbjWd/kp-sav-1.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "kp-sav-2",
+        name: "Ma der bua Food & Drink (มาเดอบัว)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["adventurous", "nature", "sour", "mid", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ต้มส้มปลานิลไหลบัว", "ส้มตำไหลบัว / ผัดไหลบัวกุ้ง", "ไข่กระทะมื้อเช้า"],
+        reviewSnippet: "ร้านแลนด์มาร์กใกล้ท่าเรือทะเลบัวแดงที่สุด เปิดตั้งแต่เช้า เมนูไหลบัวสดจากบึงคือเอกลักษณ์ที่หาทานยาก",
+        reviewerAlias: "คุณไหลบัวรุ่งอรุณ",
+        ratingText: "แลนด์มาร์กทะเลบัวแดง (Trip.com)",
+        area: "ต.เชียงแหว ใกล้ท่าเรือทะเลบัวแดง",
+        imageUrl: "images/kp-sav-2.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/0220r120009zutzwtCCD2_R_960_660_R5_D.jpg",
+        imageCredit: "ภาพจาก Trip.com"
+      },
+      {
+        id: "kp-sav-3",
+        name: "ครัวในสวน (Krua Naisuan กุมภวาปี)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["nature", "chill", "balanced", "sour", "mid"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ปลาลุยสวนสมุนไพร", "ผัดไทยกุ้งสด", "หมึกผัดพริกเกลือ"],
+        reviewSnippet: "บรรยากาศร่มรื่นล้อมด้วยต้นไม้สมชื่อร้าน เปิดเช้าจรดค่ำ ปลาลุยสวนสมุนไพรจัดจ้านและผัดไทยกุ้งสดเส้นเหนียวนุ่ม",
+        reviewerAlias: "คุณสมุนไพรในสวน",
+        ratingText: "ออกรายการเล่าเส้นเป็นเรื่อง (YouTube)",
+        area: "ถ.อุ่มจาน (ตรงข้ามโลตัสกุมภวาปี)",
+        imageUrl: "images/kp-sav-3.jpg",
+        remoteImageUrl: "https://i.ytimg.com/vi/sfyoMU_QjVk/maxresdefault.jpg",
+        imageCredit: "ภาพจากรายการเล่าเส้นเป็นเรื่อง YouTube"
+      },
+      {
+        id: "kp-sav-4",
+        name: "ครัวคุณเงาะ (โอมากาเสะ อาหารอีสาน)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["spicy", "adventurous", "cozy", "social", "budget"],
+        priceLevel: "฿",
+        signatureMenu: ["อาหารอีสานพื้นบ้านสูตรลับ", "เมนูพิเศษตามวัตถุดิบวัน", "กับข้าวรสมือจัดจ้าน"],
+        reviewSnippet: "ร้านลับย่านกุมภวาปีที่สายกินยกให้เป็นโอมากาเสะอาหารอีสาน รสมือจัดจ้านถึงเครื่องและมีเมนูเด็ดหากินยาก",
+        reviewerAlias: "คุณนักล่าของลับ",
+        ratingText: "ร้านลับสายอีสาน (YouTube)",
+        area: "ย่าน อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-sav-4.jpg",
+        remoteImageUrl: "https://i.ytimg.com/vi/ygWxgxb7clA/maxresdefault.jpg",
+        imageCredit: "ภาพจากคลิปรีวิวร้านลับบน YouTube"
+      },
+      {
+        id: "kp-sav-5",
+        name: "ครัวนพรัตน์ (กุมภวาปี)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["spicy", "social", "lively", "mid", "balanced"],
+        priceLevel: "฿฿",
+        signatureMenu: ["อาหารไทย-อีสานจานใหญ่", "ต้มแซ่บ & เมนูปลา", "กับข้าวรสบ้านๆ"],
+        reviewSnippet: "ร้านอาหารบรรยากาศสบายๆ ในอำเภอกุมภวาปี เสิร์ฟกับข้าวไทย-อีสานรสชาติดี นั่งทานเป็นมื้อเย็นกับเพื่อนและครอบครัวเพลินมาก",
+        reviewerAlias: "คุณมื้อเย็นกุมภวาปี",
+        ratingText: "ร้านบรรยากาศดี (YouTube)",
+        area: "อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-sav-5.jpg",
+        remoteImageUrl: "https://i.ytimg.com/vi/ZBB4DSNIMSQ/maxresdefault.jpg",
+        imageCredit: "ภาพจากคลิปชมบรรยากาศร้าน YouTube"
+      },
+      {
+        id: "kp-sav-6",
+        name: "สุพรรณโอชา (กุมภวาปี)",
+        district: "kumphawapi",
+        category: "savory",
+        tags: ["premium", "balanced", "vintage", "social", "cozy"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["ปีกไก่ทอดน้ำปลา", "อาหารไทย-จีนรสต้นตำรับ", "เมนูทะเล & ปลาสด"],
+        reviewSnippet: "ร้านอาหารไทย-จีนเก่าแก่ชื่อดังอันดับต้นๆ ของกุมภวาปี รสชาติมาตรฐานดีเยี่ยม เหมาะพาผู้ใหญ่หรือจัดมื้อใหญ่",
+        reviewerAlias: "คุณปีกไก่ระดับตำนาน",
+        ratingText: "4.3 / 5 (Wongnai)",
+        area: "ถ.กุมภวาปี ต.ตูมใต้ อ.กุมภวาปี",
+        imageUrl: "images/kp-sav-6.jpg",
+        remoteImageUrl: "https://i.ibb.co/HD04DqYV/76e7daa79c0647b499591b946929dcfa.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+
+      // คาเฟ่ อ.กุมภวาปี (6/6 ครบทุกร้าน!)
+      {
+        id: "kp-caf-1",
+        name: "ริมนา คาเฟ่ แอนด์ บิสโทร (Rimna Cafe)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["nature", "chill", "cozy", "adventurous", "social"],
+        priceLevel: "฿฿",
+        signatureMenu: ["กาแฟสด & อิตาเลียนโซดา", "ส้มตำกุ้งสด & ต้มยำ", "ซุ้มเปลญวนริมทุ่งนา"],
+        reviewSnippet: "คาเฟ่ติดทุ่งนาโล่งกว้าง มีทั้งห้องแอร์และซุ้มไม้ไผ่พร้อมเปลญวนให้นอนรับลม ลมพัดเย็นสบายสุดๆ",
+        reviewerAlias: "คุณเปลญวนริมทุ่ง",
+        ratingText: "คาเฟ่วิวทุ่งนา (Trip.com)",
+        area: "บ้านดอนสวรรค์ ต.ตูมใต้ อ.กุมภวาปี",
+        imageUrl: "images/kp-caf-1.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1i65v2224slevvtv66078_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "kp-caf-2",
+        name: "หน้าบ้าน Naa Barn (กาแฟหน้าบ้าน)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["vintage", "cozy", "chill", "budget", "instagrammable"],
+        priceLevel: "฿",
+        signatureMenu: ["Orange Matcha (มัทฉะน้ำส้มสด)", "Coconut Latte", "ขนมปังปิ้งราคาน่ารัก"],
+        reviewSnippet: "คาเฟ่สไตล์วินเทจโฮมมี่เหมือนมาบ้านเพื่อน แถมมีน้องแมวคอยต้อนรับลูกค้าด้วย ทาสแมวสายกาแฟห้ามพลาด",
+        reviewerAlias: "คุณทาสแมวหน้าบ้าน",
+        ratingText: "คาเฟ่โฮมมี่มีแมว (Lemon8)",
+        area: "ถ.โยธาธิการ (ข้าง CJ More กุมภวาปี)",
+        imageUrl: "images/kp-caf-2.jpg",
+        remoteImageUrl: "https://i.postimg.cc/8CrxfZk2/kp-caf-2.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "kp-caf-3",
+        name: "Kai Huad Corner (ไคฮวดคอร์เนอร์)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["minimal", "instagrammable", "lively", "budget", "sweet"],
+        priceLevel: "฿",
+        signatureMenu: ["โทสต์ & วาฟเฟิลไอศกรีม", "กาแฟเย็น & ชาไทย", "ของทานเล่น & ไก่เกาหลี"],
+        reviewSnippet: "คาเฟ่โทนคลีนมินิมอลใจกลางกุมภวาปี ถ่ายรูปสวย แถมมีทั้งของหวานโทสต์และของทอดทานเล่นครบจบ",
+        reviewerAlias: "คุณสายคลีนใจกลางเมือง",
+        ratingText: "คาเฟ่มินิมอลแนะนำ (Lemon8)",
+        area: "ใจกลาง อ.กุมภวาปี",
+        imageUrl: "images/kp-caf-3.jpg",
+        remoteImageUrl: "https://i.postimg.cc/TPWB5t2Z/kp-caf-3.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "kp-caf-4",
+        name: "Foto Cafe Kumphawapi (โฟโต้คาเฟ่)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["instagrammable", "minimal", "social", "mid", "chill"],
+        priceLevel: "฿฿",
+        signatureMenu: ["กาแฟสดซิกเนเจอร์", "ชาเขียวเย็น", "เมนูอาหาร & เค้กประจำวัน"],
+        reviewSnippet: "ร้านกว้างขวางเอาใจสายถ่ายรูปโดยเฉพาะ ทั้งมุมโคมแดงและกำแพงเก๋ๆ มีเครื่องดื่มและอาหารครบจบ",
+        reviewerAlias: "คุณตากล้องคาเฟ่",
+        ratingText: "คาเฟ่มุมถ่ายรูปเพียบ (Lemon8)",
+        area: "ใจกลาง อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-caf-4.jpg",
+        remoteImageUrl: "https://i.postimg.cc/s2ZbGTfb/kp-caf-4.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      },
+      {
+        id: "kp-caf-5",
+        name: "Rosnor Cafe & Bistro (รสหนอ)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["cozy", "sweet", "mid", "vintage", "chill"],
+        priceLevel: "฿฿",
+        signatureMenu: ["ฮันนี่โทสต์บานาน่าไอศกรีม", "มัทฉะเกรดดี & กาแฟสด", "เค้กโฮมเมดตามธีม"],
+        reviewSnippet: "คาเฟ่-บิสโทรโซนตลาดกุมภวาปี ปรับมุมถ่ายรูปตามซีซั่นตลอด เด่นเรื่องฮันนี่โทสต์กล้วยหอมและเค้กโฮมเมด",
+        reviewerAlias: "คุณบานาน่าโทสต์",
+        ratingText: "คาเฟ่ & โทสต์ (Trip.com)",
+        area: "โซนตลาดกุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-caf-5.jpg",
+        remoteImageUrl: "https://ak-d.tripcdn.com/images/1mi1g224x8zhd2os77B86_R_600_400_R5_Q90.jpg?proc=source/trip",
+        imageCredit: "ภาพจากรีวิว Trip.com"
+      },
+      {
+        id: "kp-caf-6",
+        name: "Café Amazon (ตรงข้าม รพ.กุมภวาปี)",
+        district: "kumphawapi",
+        category: "cafe",
+        tags: ["nature", "budget", "balanced", "chill", "minimal"],
+        priceLevel: "฿",
+        signatureMenu: ["เอสเปรสโซ่เย็น", "ชาเขียวมัทฉะ / ชาไทยเย็น", "บราวนี่ / มัฟฟิน"],
+        reviewSnippet: "จุดแวะพักมาตรฐานรสชาติคุ้นเคย บรรยากาศสวนสีเขียวร่มรื่น นั่งสบายก่อนเดินทางต่อ",
+        reviewerAlias: "คุณกรีนทีแวะพัก",
+        ratingText: "จุดแวะพักมาตรฐาน (SaleHere)",
+        area: "ตรงข้าม รพ.กุมภวาปี",
+        imageUrl: "images/kp-caf-6.jpg",
+        remoteImageUrl: "https://img-v2.salehere.co.th/p/1200x0/2021/12/20/o75bqzrpaqoz.jpg",
+        imageCredit: "ภาพจากบทความ SaleHere"
+      },
+
+      // เบเกอรี่ อ.กุมภวาปี (6 ร้าน — มีรูปจริง 2/6 ร้าน, รอเพิ่ม 4 ร้าน)
+      {
+        id: "kp-bak-1",
+        name: "Pimmy Cafe (บ้านขนมพิมมี่)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["instagrammable", "nature", "sweet", "premium", "cozy"],
+        priceLevel: "฿฿฿",
+        signatureMenu: ["ขนมปังเกลือ (Salt Bread)", "ครัวซองต์ & ทิมเบอร์ริง", "เค้กใบเตย / เค้กลอดช่อง"],
+        reviewSnippet: "ตึกสีเหลืองสไตล์ยุโรปพร้อมสวนและต้นโอลีฟสวยมาก! ขนมอบสดใหม่โดยกูรูเบเกอรี่ ขายดีจนบ่ายๆ มักหมดไว",
+        reviewerAlias: "คุณปังเกลือตัวแม่",
+        ratingText: "5.0 / 5 (Wongnai / TrueID)",
+        area: "อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-bak-1.webp",
+        remoteImageUrl: "https://img-prod.api-onscene.com/cdn-cgi/image/format=auto%2Cwidth=640/https://cms.dmpcdn.com/ugcarticle/2025/10/28/33973f10-b40d-11f0-8d69-fb764b2fbc40_webp_original.webp",
+        imageCredit: "ภาพจากบทความรีวิว TrueID Food"
+      },
+      {
+        id: "kp-bak-2",
+        name: "Happy เค้กกุมภวาปี (Happy Cake)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["sweet", "budget", "cozy", "social", "balanced"],
+        priceLevel: "฿",
+        signatureMenu: ["เค้กนมสดฝอยทอง", "เค้กนมสดโอรีโอ้", "เค้กนมสดแยมส้ม & มินิเค้ก"],
+        reviewSnippet: "ร้านเค้กขวัญใจคนในพื้นที่ โดดเด่นเค้กนมสดหลายรสชาติ ทั้งซื้อกินเล่นเป็นมินิเค้กหรือสั่งฉลองวันเกิด",
+        reviewerAlias: "คุณแฮปปี้ฝอยทอง",
+        ratingText: "ขวัญใจคนกุมภวาปี (Wongnai)",
+        area: "อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-bak-2.jpg",
+        remoteImageUrl: "https://i.postimg.cc/q7RvfVwV/kp-bak-2.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "kp-bak-3",
+        name: "Baan Som เค้กบ้านส้ม (กุมภวาปี)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["sour", "sweet", "budget", "balanced", "chill"],
+        priceLevel: "฿",
+        signatureMenu: ["เครปเค้กสตรอว์เบอร์รี", "ฮันนี่โทสต์กรอบนอกนุ่มใน", "เค้กส้ม & น้ำปั่นราคาประหยัด"],
+        reviewSnippet: "ร้านเค้กและของหวานในตำนานคู่กุมภวาปี โทนร้านครีม-ส้มมินิมอลน่ารัก รสชาติดีราคานักเรียนนักศึกษา",
+        reviewerAlias: "คุณซอสส้มสดชื่น",
+        ratingText: "เค้กในตำนานกุมภวาปี (Wongnai)",
+        area: "ใกล้ตลาดสดกุมภวาปี เมืองใหม่ ถ.แชแล",
+        imageUrl: "images/kp-bak-3.jpg",
+        remoteImageUrl: "https://i.postimg.cc/jj5SV0cY/kp-bak-3.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "kp-bak-4",
+        name: "B2b เบเกอรี่ (น้องแบมแอนด์บิว)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["budget", "balanced", "chill", "cozy", "vintage"],
+        priceLevel: "฿",
+        signatureMenu: ["เบเกอรี่อบสดท้องถิ่น", "ขนมปังไส้ต่างๆ", "ของว่างทานเล่น"],
+        reviewSnippet: "ร้านเบเกอรี่ท้องถิ่นย่านตำบลพันดอน อบขนมทานง่ายและมีอาหารให้แวะฝากท้องได้ในที่เดียว",
+        reviewerAlias: "คุณขนมปังพันดอน",
+        ratingText: "เบเกอรี่ท้องถิ่น (Wongnai)",
+        area: "ต.พันดอน อ.กุมภวาปี",
+        imageUrl: "images/kp-bak-4.jpg",
+        remoteImageUrl: "https://i.postimg.cc/WbwNhbYC/kp-bak-4.jpg",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "kp-bak-5",
+        name: "สถานีเครป (ปตท.กลางทุ่ง กุมภวาปี)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["lively", "sweet", "adventurous", "budget", "social"],
+        priceLevel: "฿",
+        signatureMenu: ["เครปนูเทลล่าฝอยทอง", "เครปพริกเผาหมูหยอง", "เครปแฮมชีสเบคอน"],
+        reviewSnippet: "สายเครปห้ามพลาด! แป้งกรอบหอมเลือกมิกซ์ไส้ได้ตามใจทั้งหวานและคาว แวะซื้อง่ายข้าง 7-Eleven ปั๊ม ปตท.กลางทุ่ง",
+        reviewerAlias: "คุณเครปกรอบไส้ทะลัก",
+        ratingText: "เครปยอดฮิต (Wongnai)",
+        area: "ปตท.กลางทุ่ง อ.กุมภวาปี",
+        imageUrl: "images/kp-bak-5.webp",
+        remoteImageUrl: "https://i.postimg.cc/Xq0WYTwh/kp-bak-5.webp",
+        imageCredit: "รออัปโหลดรูปจริงเพิ่มเติม (แสดงการ์ด SVG พาสเทล)"
+      },
+      {
+        id: "kp-bak-6",
+        name: "2b and a half (คาเฟ่ฟีลญี่ปุ่น กุมภวาปี)",
+        district: "kumphawapi",
+        category: "bakery",
+        tags: ["minimal", "cozy", "sweet", "mid", "instagrammable"],
+        priceLevel: "฿฿",
+        signatureMenu: ["เค้ก & ขนมหวานสไตล์ญี่ปุ่น", "มัทฉะ & เครื่องดื่มเย็น", "เบเกอรี่ทานคู่ชา"],
+        reviewSnippet: "คาเฟ่และขนมฟีลญี่ปุ่นสุดคิ้วท์ในกุมภวาปี มุมถ่ายรูปเยอะมาก ขนมหน้าตาน่ารักและรสชาติละมุน",
+        reviewerAlias: "คุณมินิมอลฟีลเจแปน",
+        ratingText: "คาเฟ่ขนมฟีลญี่ปุ่น (Lemon8)",
+        area: "อ.กุมภวาปี จ.อุดรธานี",
+        imageUrl: "images/kp-bak-6.jpg",
+        remoteImageUrl: "https://i.postimg.cc/Dy6h7pmN/kp-bak-6.jpg",
+        imageCredit: "ภาพจากรีวิว Lemon8"
+      }
+    ];
+
+    /* ==========================================================================
+       2. QUESTIONS: คำถาม Quiz 5 ข้อ (โทนขี้เล่นสไตล์เว็บทายนิสัย + ไอคอน SVG)
+       ========================================================================== */
+    const QUESTIONS = [
+      {
+        id: "q1",
+        kicker: "ข้อ 1 • โหมดพลังงานชีวิต",
+        moodHint: "กำลังส่องโหมดวันหยุดของคุณ...",
+        question: "ถ้าพรุ่งนี้ว่างทั้งวัน แบบไม่ต้องแคร์โลก ร่างของคุณจะวาร์ปไปอยู่โหมดไหน?",
+        options: [
+          {
+            key: "A",
+            icon: QUIZ_SVGS.bed,
+            text: "ซุกตัวในผ้าห่ม เป็นก้อนนุ่มๆ นอนกลิ้งไม่อยากลุก",
+            shortPhrase: "สายติดเตียงสุดนุ่มนิ่ม",
+            tags: { chill: 2, cozy: 2, minimal: 1 }
+          },
+          {
+            key: "B",
+            icon: QUIZ_SVGS.backpack,
+            text: "แบกเป้พุ่งออกไปหาเรื่องสนุก เก็บแต้มที่ใหม่ให้สุด!",
+            shortPhrase: "สายลุยเก็บแต้มไม่อยู่นิ่ง",
+            tags: { adventurous: 2, nature: 1, lively: 1 }
+          },
+          {
+            key: "C",
+            icon: QUIZ_SVGS.coffeeBook,
+            text: "แอบหนีไปนั่งมุมสงบ จิบอะไรเพลินๆ อยู่กับตัวเอง",
+            shortPhrase: "สายสโลว์ไลฟ์โลกส่วนตัวสูง",
+            tags: { chill: 2, minimal: 2, balanced: 1 }
+          },
+          {
+            key: "D",
+            icon: QUIZ_SVGS.party,
+            text: "ลากแก๊งเพื่อนออกไปเม้าท์มอย เปิดตี้ให้ร้านสะเทือน!",
+            shortPhrase: "สายปาร์ตี้ขาดเพื่อนไม่ได้",
+            tags: { social: 2, lively: 2, adventurous: 1 }
+          }
+        ]
+      },
+      {
+        id: "q2",
+        kicker: "ข้อ 2 • ร่างสัตว์เลี้ยงจิตวิญญาณ",
+        moodHint: "แอบดูออร่าความน่ารัก/ความกวน...",
+        question: "ถ้าความน่ารักและความกวนของคุณกลายร่างเป็นสัตว์ได้ คุณน่าจะเป็นตัวไหน?",
+        options: [
+          {
+            key: "A",
+            icon: QUIZ_SVGS.cat,
+            text: "แมวอ้วนขี้เซา ทำหน้าหยิ่งนิดๆ แต่แพ้ทางคนอ้อนด้วยของกิน",
+            shortPhrase: "แมวอ้วนซึนเดเระ",
+            tags: { cozy: 2, chill: 1, sweet: 1 }
+          },
+          {
+            key: "B",
+            icon: QUIZ_SVGS.dog,
+            text: "โกลเด้นสุดไฮเปอร์ หางกระดิกทุกครั้งที่ได้กลิ่นของอร่อย",
+            shortPhrase: "โกลเด้นพลังงานล้น",
+            tags: { social: 2, lively: 1, adventurous: 1 }
+          },
+          {
+            key: "C",
+            icon: QUIZ_SVGS.wolf,
+            text: "หมาป่าสายคูล ดูนิ่งๆ ลึกลับ แต่น่าค้นหาสุดๆ",
+            shortPhrase: "หมาป่าสายคูลเท่มีสไตล์",
+            tags: { vintage: 2, minimal: 1, balanced: 1 }
+          },
+          {
+            key: "D",
+            icon: QUIZ_SVGS.rabbit,
+            text: "กระต่ายน้อยใจบาง แพ้ของน่ารักและอะไรที่หวานละมุน",
+            shortPhrase: "กระต่ายน้อยใจอ่อนสายหวาน",
+            tags: { sweet: 2, instagrammable: 2, cozy: 1 }
+          }
+        ]
+      },
+      {
+        id: "q3",
+        kicker: "ข้อ 3 • คลื่นความถี่ของลิ้น",
+        moodHint: "กระเพาะกำลังส่งสัญญาณแล้ว...",
+        question: "ตอนนี้หัวใจ (และกระเพาะ) กำลังเรียกร้องรสชาติแบบไหนมากที่สุด?",
+        options: [
+          {
+            key: "A",
+            icon: QUIZ_SVGS.chili,
+            text: "เผ็ดแซ่บซี้ดถึงใจ! ยิ่งพ่นไฟยิ่งรู้สึกมีชีวิตชีวา",
+            shortPhrase: "หลงรักความเผ็ดพ่นไฟ",
+            tags: { spicy: 3, adventurous: 1 }
+          },
+          {
+            key: "B",
+            icon: QUIZ_SVGS.honey,
+            text: "หวานละมุนนุ่มลิ้น ช่วยฮีลใจที่เหนื่อยล้าให้กลับมาฟู",
+            shortPhrase: "ต้องการน้ำตาลฮีลใจ",
+            tags: { sweet: 3, cozy: 1 }
+          },
+          {
+            key: "C",
+            icon: QUIZ_SVGS.lemon,
+            text: "เปรี้ยวซ่าจี๊ดจ๊าด ปลุกวิญญาณให้ง่วงหายเป็นปลิดทิ้ง!",
+            shortPhrase: "ชอบความเปรี้ยวซ่าตาสว่าง",
+            tags: { sour: 3, lively: 1 }
+          },
+          {
+            key: "D",
+            icon: QUIZ_SVGS.pot,
+            text: "กลมกล่อมละมุนคอ กินได้เรื่อยๆ แบบสบายใจ",
+            shortPhrase: "รักความกลมกล่อมลงตัว",
+            tags: { balanced: 3, chill: 1 }
+          }
+        ]
+      },
+      {
+        id: "q4",
+        kicker: "ข้อ 4 • บรรยากาศชวนใจเต้น",
+        moodHint: "สแกนมุมถ่ายรูปที่ใช่...",
+        question: "เดินเข้าร้านแบบไหนแล้วใจเต้นตึกตัก อยากหยิบมือถือขึ้นมาแชะทันที?",
+        options: [
+          {
+            key: "A",
+            icon: QUIZ_SVGS.minimal,
+            text: "มินิมอลคลีนๆ แสงละมุนเหมือนหลุดมาจากพินเทอเรสต์",
+            shortPhrase: "คลั่งไคล้มู้ดมินิมอลแสงสวย",
+            tags: { minimal: 2, instagrammable: 2, chill: 1 }
+          },
+          {
+            key: "B",
+            icon: QUIZ_SVGS.vintage,
+            text: "วินเทจย้อนยุค มีความเท่ ความขลัง น่ามานั่งเก๊กเบาๆ",
+            shortPhrase: "อินกับความขลังสไตล์วินเทจ",
+            tags: { vintage: 2, cozy: 1, balanced: 1 }
+          },
+          {
+            key: "C",
+            icon: QUIZ_SVGS.leaf,
+            text: "สวนสีเขียวร่มรื่น รับลมธรรมชาติ สดชื่นฮีลปอดสุดๆ",
+            shortPhrase: "ฮีลใจด้วยพื้นที่สีเขียว",
+            tags: { nature: 2, chill: 2, adventurous: 1 }
+          },
+          {
+            key: "D",
+            icon: QUIZ_SVGS.sparkles,
+            text: "ร้านคึกคักมีชีวิตชีวา เสียงหัวเราะเต็มร้าน ดูอบอุ่นสนุกสนาน",
+            shortPhrase: "ชอบฟีลคึกคักมีสีสัน",
+            tags: { lively: 2, social: 2, spicy: 1 }
+          }
+        ]
+      },
+      {
+        id: "q5",
+        kicker: "ข้อ 5 • ระดับความใจป้ำในกระเป๋า",
+        moodHint: "ข้อสุดท้ายแล้ว เตรียมจับคู่ร้าน!",
+        question: "เปิดกระเป๋าตังค์ดูแป๊บ! มื้อนี้พร้อมเปย์ตัวเองแค่ไหน?",
+        options: [
+          {
+            key: "A",
+            icon: QUIZ_SVGS.coin,
+            text: "สายประหยัดแต่เน้นอิ่มจุกๆ คุ้มค่าทุกบาททุกสตางค์",
+            shortPhrase: "เน้นคุ้มค่าอิ่มสบายกระเป๋า",
+            tags: { budget: 3, balanced: 1 }
+          },
+          {
+            key: "B",
+            icon: QUIZ_SVGS.wallet,
+            text: "กลางๆ กำลังดี ไม่ถูกไม่แพง ขอคุณภาพสมราคาก็พอ",
+            shortPhrase: "เปย์แบบพอดีมีเหตุผล",
+            tags: { mid: 3, cozy: 1 }
+          },
+          {
+            key: "C",
+            icon: QUIZ_SVGS.crown,
+            text: "วันนี้ฉันคือตัวแม่/ตัวพ่อ! อร่อยแค่ไหนก็เปย์ไม่อั้น",
+            shortPhrase: "สายเปย์ตัวแม่/ตัวพ่อไม่อั้น",
+            tags: { premium: 3, instagrammable: 1 }
+          },
+          {
+            key: "D",
+            icon: QUIZ_SVGS.heartEye,
+            text: "ขอดูหน้าตาร้านก่อน ถ้าตรงสเปกก็ใจอ่อนพร้อมทุ่ม!",
+            shortPhrase: "สายใจอ่อนแพ้ทางร้านสวย",
+            tags: { mid: 2, instagrammable: 2, sweet: 1 }
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       3. SCORING: ระบบคำนวณคะแนนแท็กแยกหมวด + สุ่มร้านใกล้เคียง + กันซ้ำใน Session
+       ========================================================================== */
+    const CATEGORY_WEIGHTS = {
+      savory: {
+        spicy: 1.6, sour: 1.6, balanced: 1.5, budget: 1.5, mid: 1.4, premium: 1.5,
+        lively: 1.4, social: 1.4, adventurous: 1.4,
+        nature: 0.9, vintage: 0.9, cozy: 0.8, chill: 0.8,
+        sweet: 0.4, minimal: 0.5, instagrammable: 0.5
+      },
+      cafe: {
+        minimal: 1.6, vintage: 1.6, nature: 1.6, chill: 1.5, instagrammable: 1.6, cozy: 1.4,
+        balanced: 0.9, sweet: 0.9, sour: 0.9, mid: 1.0, premium: 1.0, social: 0.9,
+        spicy: 0.3, budget: 0.8, lively: 0.5, adventurous: 0.9
+      },
+      bakery: {
+        sweet: 1.7, cozy: 1.5, instagrammable: 1.5, minimal: 1.4, balanced: 1.4,
+        chill: 1.0, vintage: 1.1, mid: 1.1, budget: 1.1, premium: 1.2, social: 0.9,
+        spicy: 0.3, sour: 0.7, adventurous: 0.6, lively: 0.6, nature: 0.8
+      }
+    };
+
+    const TAG_LABELS_TH = {
+      chill: "ชิลสบายๆ",
+      adventurous: "ชอบลองของใหม่",
+      cozy: "อบอุ่นฮีลใจ",
+      social: "เน้นเม้าท์กับแก๊ง",
+      spicy: "เผ็ดแซ่บซี้ด",
+      sweet: "หวานละมุน",
+      sour: "เปรี้ยวสดชื่น",
+      balanced: "กลมกล่อมลงตัว",
+      minimal: "มินิมอลคลีนๆ",
+      vintage: "วินเทจมีสไตล์",
+      nature: "ใกล้ชิดธรรมชาติ",
+      lively: "คึกคักมีชีวิตชีวา",
+      budget: "คุ้มค่าสบายกระเป๋า",
+      mid: "กำลังดีสมราคา",
+      premium: "พรีเมียมจัดเต็ม",
+      instagrammable: "ถ่ายรูปขึ้นกล้อง"
+    };
+
+    function computeUserTagScores(answers) {
+      const totals = {};
+      answers.forEach((choice) => {
+        if (!choice || !choice.tags) return;
+        Object.entries(choice.tags).forEach(([tag, pts]) => {
+          totals[tag] = (totals[tag] || 0) + pts;
+        });
+      });
+      return totals;
+    }
+
+    function scoreShopForUser(shop, userTags, recentShopIds) {
+      const weights = CATEGORY_WEIGHTS[shop.category] || {};
+      let score = 0;
+      const matchedTags = [];
+
+      shop.tags.forEach((tag) => {
+        const userVal = userTags[tag] || 0;
+        if (userVal > 0) {
+          const w = weights[tag] || 1.0;
+          const contribution = userVal * w;
+          score += contribution;
+          matchedTags.push({ tag, contribution });
+        }
+      });
+
+      score += matchedTags.length * 0.25;
+
+      // กันซ้ำใน session: ถ้าร้านเพิ่งออกในรอบก่อนหน้า ลดคะแนนแบบสัดส่วนเพื่อหมุนเวียนร้านใหม่
+      if (recentShopIds.has(shop.id)) {
+        score = score * 0.45 - 4.0;
+      }
+
+      matchedTags.sort((a, b) => b.contribution - a.contribution);
+      return { shop, score, matchedTags };
+    }
+
+    function pickBestShopForCategory(district, category, userTags, recentShopIds) {
+      const candidates = SHOPS
+        .filter((s) => s.district === district && s.category === category)
+        .map((s) => scoreShopForUser(s, userTags, recentShopIds))
+        .sort((a, b) => b.score - a.score);
+
+      if (candidates.length === 0) return null;
+
+      const topScore = candidates[0].score;
+      const nearTiePool = candidates.filter((c) => topScore - c.score <= 2.0);
+      return nearTiePool[Math.floor(Math.random() * nearTiePool.length)];
+    }
+
+    /* ==========================================================================
+       4. SMART PERSONA: วิเคราะห์ฉายา คำบรรยาย และเหตุผลในเครื่อง 100%
+       ========================================================================== */
+    function buildSmartPersona(answers, userTags) {
+      const [a1, a2, a3, a4, a5] = answers;
+      const sortedTags = Object.entries(userTags)
+        .sort((a, b) => b[1] - a[1])
+        .map(([tag]) => tag);
+
+      const primary = sortedTags[0] || "chill";
+      const secondary = sortedTags[1] || "balanced";
+
+      const animalTitles = {
+        A: "แมวอ้วนซึนเดเระ",
+        B: "โกลเด้นพลังล้น",
+        C: "หมาป่าสายคูล",
+        D: "กระต่ายน้อยใจบาง"
+      };
+
+      const flavorMoods = {
+        spicy: "สายแซ่บพ่นไฟ",
+        sweet: "สายหวานฮีลใจ",
+        sour: "สายจี๊ดตาสว่าง",
+        balanced: "สายละมุนกินง่าย",
+        minimal: "สายมินิมอลคลีนๆ",
+        vintage: "สายวินเทจมีเทสต์",
+        nature: "สายฮีลปอดรักธรรมชาติ",
+        instagrammable: "สายติดแกลมเน้นรูปปัง",
+        lively: "สายตี้คึกคัก",
+        chill: "สายชิลสโลว์ไลฟ์"
+      };
+
+      const roleSuffixes = {
+        A: "ฉบับงบคุ้มอิ่มจุก",
+        B: "ฉบับพอดีเป๊ะมีสไตล์",
+        C: "ฉบับตัวแม่ตัวพ่อสายเปย์",
+        D: "ฉบับใจอ่อนแพ้ทางร้านสวย"
+      };
+
+      const animal = animalTitles[a2?.key] || "นักชิมอารมณ์ดี";
+      const mood = flavorMoods[primary] || flavorMoods[secondary] || "สายชิลอารมณ์ดี";
+      const suffix = roleSuffixes[a5?.key] || "สายอร่อยตัวจริง";
+
+      const title = `${animal} • ${mood} (${suffix})`;
+
+      const description =
+        `ดูจากทรงแล้วคุณคือ${a1?.shortPhrase || "คนมีสไตล์เฉพาะตัว"} ` +
+        `ที่${a3?.shortPhrase || "มีรสนิยมชัดเจน"}และ${a4?.shortPhrase || "ใส่ใจบรรยากาศร้าน"} ` +
+        `เวลาเลือกของกินจึงไม่ได้เอาแค่อิ่มอย่างเดียว แต่ต้องตรงเคมีหัวใจด้วย — ` +
+        `เซต 3 ร้านด้านล่างนี้เลยจัดมาให้แบบผสมผสานตรงอินเนอร์คุณเป๊ะ!`;
+
+      const badges = sortedTags.slice(0, 4).map((t) => `#${TAG_LABELS_TH[t] || t}`);
+      return { title, description, badges };
+    }
+
+    function buildShopReason(scoredItem) {
+      const { shop, matchedTags } = scoredItem;
+      const topTwo = matchedTags.slice(0, 2).map((m) => TAG_LABELS_TH[m.tag] || m.tag);
+      const catName = CATEGORY_META[shop.category].label;
+
+      if (topTwo.length >= 2) {
+        return `เคมีตรงกันสุดๆ! เพราะคุณมีออร่า "${topTwo[0]}" และ "${topTwo[1]}" ซึ่งเข้ากับสไตล์ของร้าน${catName}นี้แบบพอดีเป๊ะ`;
+      }
+      if (topTwo.length === 1) {
+        return `แมตช์กับโทน "${topTwo[0]}" ที่คุณเลือกไว้เลย ร้าน${catName}นี้พร้อมเสิร์ฟฟีลนั้นให้คุณเต็มๆ`;
+      }
+      return `เป็นร้าน${catName}ตัวท็อปในอำเภอนี้ที่เข้ามาบาลานซ์เซตความอร่อยของคุณให้ครบรสมากขึ้น!`;
+    }
+
+    /* ==========================================================================
+       5. UI & FLOW: จัดการสถานะในตัวแปร (ไม่ใช้ localStorage)
+       ========================================================================== */
+    const state = {
+      district: null,
+      currentStep: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      recentShopIds: new Set(),
+      lastResult: null,
+      loadingTimer: null
+    };
+
+    const appShell = document.getElementById("app-shell");
+    const screens = {
+      landing: document.getElementById("screen-landing"),
+      quiz: document.getElementById("screen-quiz"),
+      loading: document.getElementById("screen-loading"),
+      result: document.getElementById("screen-result")
+    };
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle("active", key === name);
+      });
+      appShell.classList.toggle("wide-mode", name === "result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.querySelectorAll(".district-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.district = btn.dataset.district;
+        state.currentStep = 0;
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        renderQuestion();
+        showScreen("quiz");
+      });
+    });
+
+    document.getElementById("btn-quiz-back").addEventListener("click", () => {
+      if (state.currentStep > 0) {
+        state.currentStep -= 1;
+        renderQuestion();
+      } else {
+        showScreen("landing");
+      }
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentStep];
+      const districtInfo = DISTRICTS[state.district];
+
+      document.getElementById("quiz-district-label").innerHTML =
+        `${UI_SVGS.pin} ${districtInfo.name}`;
+      document.getElementById("progress-step-text").textContent =
+        `คำถามที่ ${state.currentStep + 1} / ${QUESTIONS.length}`;
+      document.getElementById("progress-mood-text").textContent = q.moodHint;
+
+      const pct = ((state.currentStep + 1) / QUESTIONS.length) * 100;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("progress-bar").setAttribute("aria-valuenow", String(state.currentStep + 1));
+
+      const quizCard = document.getElementById("quiz-card");
+      quizCard.style.animation = "none";
+      void quizCard.offsetWidth;
+      quizCard.style.animation = "slideQuestion 0.3s ease";
+
+      document.getElementById("quiz-kicker").innerHTML = `${UI_SVGS.sparkle} ${q.kicker}`;
+      document.getElementById("quiz-question-text").textContent = q.question;
+
+      const choicesEl = document.getElementById("quiz-choices");
+      choicesEl.innerHTML = "";
+
+      const prevSelected = state.answers[state.currentStep];
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card" + (prevSelected && prevSelected.key === opt.key ? " selected" : "");
+        btn.innerHTML = `
+          <span class="choice-icon-box" aria-hidden="true">${opt.icon}</span>
+          <span class="choice-text">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleSelectOption(opt, btn));
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(option, buttonEl) {
+      document.querySelectorAll(".choice-card").forEach((c) => c.classList.remove("selected"));
+      buttonEl.classList.add("selected");
+      state.answers[state.currentStep] = option;
+
+      setTimeout(() => {
+        if (state.currentStep < QUESTIONS.length - 1) {
+          state.currentStep += 1;
+          renderQuestion();
+        } else {
+          startLoadingAndAnalyze();
+        }
+      }, 190);
+    }
+
+    function startLoadingAndAnalyze() {
+      showScreen("loading");
+
+      const messages = [
+        "กำลังแอบถามกระเพาะคุณอยู่...",
+        "กำลังชิมแทนให้นะ กิ๊กกิ๊ก...",
+        "กำลังจับคู่เคมีสายกินในพื้นที่...",
+        "จัดจาน 3 ร้านเด็ดเสร็จแล้ว!"
+      ];
+
+      const statusEl = document.getElementById("loading-status-text");
+      let idx = 0;
+      statusEl.textContent = messages[0];
+
+      if (state.loadingTimer) clearInterval(state.loadingTimer);
+      state.loadingTimer = setInterval(() => {
+        idx += 1;
+        if (idx < messages.length) {
+          statusEl.textContent = messages[idx];
+        }
+      }, 600);
+
+      setTimeout(() => {
+        clearInterval(state.loadingTimer);
+        computeAndRenderResult();
+      }, 2400);
+    }
+
+    function computeAndRenderResult() {
+      const userTags = computeUserTagScores(state.answers);
+
+      const savoryPick = pickBestShopForCategory(state.district, "savory", userTags, state.recentShopIds);
+      const cafePick = pickBestShopForCategory(state.district, "cafe", userTags, state.recentShopIds);
+      const bakeryPick = pickBestShopForCategory(state.district, "bakery", userTags, state.recentShopIds);
+
+      const picks = [savoryPick, cafePick, bakeryPick].filter(Boolean);
+
+      if (state.recentShopIds.size >= 12) {
+        state.recentShopIds.clear();
+      }
+      picks.forEach((p) => state.recentShopIds.add(p.shop.id));
+
+      const persona = buildSmartPersona(state.answers, userTags);
+      state.lastResult = { district: state.district, persona, picks };
+
+      renderResultScreen();
+      showScreen("result");
+      launchConfetti();
+    }
+
+    function buildMapUrl(shop) {
+      const dName = DISTRICTS[shop.district].name;
+      const query = encodeURIComponent(`${shop.name} ${dName} อุดรธานี`);
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    function createFallbackHtml(shop) {
+      const cat = CATEGORY_META[shop.category];
+      return `
+        <div class="shop-fallback cat-${shop.category}">
+          ${FALLBACK_ILLUSTRATIONS[shop.category]}
+          <span class="shop-fallback-label">${cat.label} • ${DISTRICTS[shop.district].short}</span>
+        </div>
+      `;
+    }
+
+    function renderResultScreen() {
+      const { district, persona, picks } = state.lastResult;
+      const dInfo = DISTRICTS[district];
+
+      document.getElementById("persona-district-kicker").innerHTML =
+        `${UI_SVGS.sparkle} สไตล์สายกินของคุณใน${dInfo.name}`;
+      document.getElementById("persona-title").textContent = persona.title;
+      document.getElementById("persona-desc").textContent = persona.description;
+
+      const badgesEl = document.getElementById("persona-badges");
+      badgesEl.innerHTML = persona.badges
+        .map((b) => `<span class="vibe-badge">${b}</span>`)
+        .join("");
+
+      const gridEl = document.getElementById("results-grid");
+      gridEl.innerHTML = "";
+
+      picks.forEach((item) => {
+        const { shop } = item;
+        const cat = CATEGORY_META[shop.category];
+        const reasonText = buildShopReason(item);
+        const mapUrl = buildMapUrl(shop);
+
+        const card = document.createElement("article");
+        card.className = "sticker-card shop-card";
+
+        card.innerHTML = `
+          <div class="shop-media">
+            ${
+              shop.imageUrl
+                ? `<img src="${shop.imageUrl}" alt="ภาพร้าน ${shop.name}" loading="lazy" />`
+                : createFallbackHtml(shop)
+            }
+            <span class="cat-ribbon ${shop.category}">${cat.iconHtml} ${cat.label}</span>
+            <span class="price-pill">${shop.priceLevel}</span>
+          </div>
+          <div class="shop-body">
+            <div class="shop-header-row">
+              <h3 class="shop-name">${shop.name}</h3>
+              <span class="rating-badge">${UI_SVGS.star} ${shop.ratingText}</span>
+            </div>
+            <p class="shop-area">${UI_SVGS.pin} ${shop.area}</p>
+
+            <div>
+              <p class="menu-section-title">${UI_SVGS.menu} เมนูแนะนำห้ามพลาด</p>
+              <div class="menu-pills">
+                ${shop.signatureMenu.map((m) => `<span class="menu-pill">${m}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="review-box">
+              “${shop.reviewSnippet}”
+              <span class="review-author">— ${shop.reviewerAlias}</span>
+            </div>
+
+            <div class="match-reason">
+              <span class="match-reason-head">${UI_SVGS.bulb} ทำไมร้านนี้ถึงใช่สำหรับคุณ:</span> ${reasonText}
+            </div>
+
+            <div class="shop-footer">
+              <a class="btn btn-white" href="${mapUrl}" target="_blank" rel="noopener noreferrer">
+                ${UI_SVGS.mapBtn} เปิดพิกัดใน Google Maps
+              </a>
+              <span class="credit-line">เครดิตแหล่งข้อมูล/รูป: ${shop.imageCredit}</span>
+            </div>
+          </div>
+        `;
+
+        // Fallback 2 ชั้น: ถ้าไฟล์ใน images/ โหลดไม่ขึ้น ลอง remoteImageUrl ก่อน แล้วค่อยตกมาที่การ์ด SVG พาสเทล
+        const imgEl = card.querySelector("img");
+        if (imgEl) {
+          let triedRemote = false;
+          imgEl.addEventListener("error", () => {
+            if (!triedRemote && shop.remoteImageUrl) {
+              triedRemote = true;
+              imgEl.src = shop.remoteImageUrl;
+              return;
+            }
+            const fallbackWrapper = document.createElement("div");
+            fallbackWrapper.innerHTML = createFallbackHtml(shop);
+            imgEl.replaceWith(fallbackWrapper.firstElementChild);
+          });
+        }
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById("confetti-layer");
+      layer.innerHTML = "";
+      const colors = ["#FFB6C9", "#FFC999", "#FFF1B8", "#BDEFD8", "#BFE3FF"];
+
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${1.9 + Math.random() * 1.4}s`;
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        layer.appendChild(piece);
+      }
+
+      setTimeout(() => { layer.innerHTML = ""; }, 3600);
+    }
+
+    document.getElementById("btn-play-again").addEventListener("click", () => {
+      state.currentStep = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen("quiz");
+    });
+
+    document.getElementById("btn-change-district").addEventListener("click", () => {
+      showScreen("landing");
+    });
+
+    document.getElementById("btn-share-result").addEventListener("click", async () => {
+      if (!state.lastResult) return;
+      const { district, persona, picks } = state.lastResult;
+      const dName = DISTRICTS[district].name;
+      const lines = [
+        `[กินอะไรดีกิ๊กกิ๊กกิ๊ก — ผลควิซสายกิน (${dName})]`,
+        `ฉายา: ${persona.title}`,
+        ``,
+        ...picks.map((p) => `- ${CATEGORY_META[p.shop.category].label}: ${p.shop.name} (แนะนำ: ${p.shop.signatureMenu[0]})`),
+        ``,
+        `มาลองเล่นกันดูสิว่าเธอจะได้ร้านไหน!`
+      ];
+      const text = lines.join("\n");
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast("คัดลอกผลลัพธ์แล้ว! ส่งอวดเพื่อนได้เลย");
+          return;
+        }
+      } catch (_) {}
+
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("คัดลอกผลลัพธ์แล้ว! ส่งอวดเพื่อนได้เลย");
+      } catch (_) {
+        showToast("เบราว์เซอร์บล็อกการคัดลอก ลองเปิดผ่าน localhost นะครับ");
+      }
+      document.body.removeChild(temp);
+    });
+  </script>
+</body>
+</html>
